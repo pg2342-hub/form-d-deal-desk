@@ -1,0 +1,1388 @@
+{
+  "recorded_at": "2026-12-14T08:17:26.967Z",
+  "thesis": {
+    "states": [
+      "CA",
+      "NY",
+      "WA",
+      "MA",
+      "TX"
+    ],
+    "industry_groups": [
+      "Other Technology",
+      "Computers",
+      "Telecommunications",
+      "Business Services"
+    ],
+    "min_offering": 1000000,
+    "max_offering": 8000000,
+    "incorporated_within_years": 3
+  },
+  "screen": {
+    "window": {
+      "since": "2026-12-07",
+      "until": "2026-12-11"
+    },
+    "scanned": 1280,
+    "still_loading": 0,
+    "passed": 13,
+    "results": [
+      {
+        "accession": "0002168752-26-000001",
+        "company": "Atlas Fusion Inc.",
+        "filed": "2026-12-07",
+        "state": "WA",
+        "city": "SEATTLE",
+        "industry": "Other Technology",
+        "incorporated": "2025",
+        "entity_type": "Corporation",
+        "offering_usd": 6907299,
+        "sold_usd": 6907275,
+        "investors_so_far": 31,
+        "first_sale": "2026-11-20",
+        "securities": [
+          "equity"
+        ],
+        "executives": [
+          "Joshua Flygare"
+        ],
+        "amendment": false
+      },
+      {
+        "accession": "0001973111-26-000004",
+        "company": "Freckle.io, Inc.",
+        "filed": "2026-12-08",
+        "state": "CA",
+        "city": "SAN FRANCISCO",
+        "industry": "Other Technology",
+        "incorporated": "2023",
+        "entity_type": "Corporation",
+        "offering_usd": 6071429,
+        "sold_usd": 2473400,
+        "investors_so_far": 7,
+        "first_sale": "2026-11-23",
+        "securities": [
+          "option"
+        ],
+        "executives": [
+          "Nathan Alex Merzvinskis"
+        ],
+        "amendment": false
+      },
+      {
+        "accession": "0002111060-26-000003",
+        "company": "ALCHEDATA AI, INC",
+        "filed": "2026-12-07",
+        "state": "CA",
+        "city": "SUNNYVALE",
+        "industry": "Other Technology",
+        "incorporated": "2024",
+        "entity_type": "Corporation",
+        "offering_usd": 5000000,
+        "sold_usd": 5000000,
+        "investors_so_far": 1,
+        "first_sale": "2026-11-24",
+        "securities": [
+          "other"
+        ],
+        "executives": [
+          "Shuliang Ren",
+          "Fei Wang"
+        ],
+        "amendment": false
+      },
+      {
+        "accession": "0002168064-26-000002",
+        "company": "Budner Performance Group, LLC",
+        "filed": "2026-12-08",
+        "state": "TX",
+        "city": "AUSTIN",
+        "industry": "Business Services",
+        "incorporated": "2025",
+        "entity_type": "Limited Liability Company",
+        "offering_usd": 3000000,
+        "sold_usd": 3000000,
+        "investors_so_far": 3,
+        "first_sale": "2026-11-24",
+        "securities": [
+          "equity",
+          "debt",
+          "option",
+          "security_on_exercise"
+        ],
+        "executives": [
+          "Craig William Budner",
+          "William Ryan Budner"
+        ],
+        "amendment": false
+      },
+      {
+        "accession": "0002168713-26-000001",
+        "company": "Hedgerow AI, Inc.",
+        "filed": "2026-12-09",
+        "state": "MA",
+        "city": "CAMBRIDGE",
+        "industry": "Other Technology",
+        "incorporated": "2026",
+        "entity_type": "Corporation",
+        "offering_usd": 2200000,
+        "sold_usd": 1687500,
+        "investors_so_far": 2,
+        "first_sale": "2026-12-01",
+        "securities": [
+          "other"
+        ],
+        "executives": [
+          "Jami Friedman Leonelli",
+          "Jeffery Ciesielski"
+        ],
+        "amendment": false
+      },
+      {
+        "accession": "0002130106-26-000003",
+        "company": "Undeniable Health AI Inc.",
+        "filed": "2026-12-10",
+        "state": "NY",
+        "city": "WHITE PLAINS",
+        "industry": "Other Technology",
+        "incorporated": "2026",
+        "entity_type": "Corporation",
+        "offering_usd": 2000000,
+        "sold_usd": 750000,
+        "investors_so_far": 6,
+        "first_sale": "2026-11-11",
+        "securities": [
+          "equity"
+        ],
+        "executives": [
+          "Alex Chi-Bun Poon",
+          "Jason Scott Griffith"
+        ],
+        "amendment": false
+      },
+      {
+        "accession": "0002169048-26-000002",
+        "company": "SemGrav Inc.",
+        "filed": "2026-12-08",
+        "state": "TX",
+        "city": "AUSTIN",
+        "industry": "Other Technology",
+        "incorporated": "2026",
+        "entity_type": "Corporation",
+        "offering_usd": 1500000,
+        "sold_usd": 300000,
+        "investors_so_far": 1,
+        "first_sale": "2026-11-25",
+        "securities": [
+          "option",
+          "other"
+        ],
+        "executives": [
+          "Christophor Ryan Sharkey",
+          "Glenn Curtis Siemens",
+          "Devin Lee Hargrove",
+          "Jonathan Allen Raybon"
+        ],
+        "amendment": false
+      },
+      {
+        "accession": "0002168462-26-000001",
+        "company": "Kivanti, Inc.",
+        "filed": "2026-12-07",
+        "state": "CA",
+        "city": "Los Altos",
+        "industry": "Computers",
+        "incorporated": "2026",
+        "entity_type": "Corporation",
+        "offering_usd": 1500000,
+        "sold_usd": 1500000,
+        "investors_so_far": 3,
+        "first_sale": "2026-11-15",
+        "securities": [
+          "option",
+          "security_on_exercise",
+          "other"
+        ],
+        "executives": [
+          "Noam Geri",
+          "Zvi Reznic"
+        ],
+        "amendment": false
+      },
+      {
+        "accession": "0002167774-26-000001",
+        "company": "SOULIX",
+        "filed": "2026-12-11",
+        "state": "CA",
+        "city": "SANTA CLARA",
+        "industry": "Other Technology",
+        "incorporated": "2025",
+        "entity_type": "Corporation",
+        "offering_usd": 1400000,
+        "sold_usd": 1400000,
+        "investors_so_far": 9,
+        "first_sale": "2025-05-10",
+        "securities": [
+          "option"
+        ],
+        "executives": [
+          "SAKET BHATIA"
+        ],
+        "amendment": false
+      },
+      {
+        "accession": "0002166837-26-000001",
+        "company": "Friend Analytico, Inc.",
+        "filed": "2026-12-10",
+        "state": "NY",
+        "city": "NEW YORK",
+        "industry": "Other Technology",
+        "incorporated": "2026",
+        "entity_type": "Corporation",
+        "offering_usd": 1000000,
+        "sold_usd": 25000,
+        "investors_so_far": 1,
+        "first_sale": "2026-12-09",
+        "securities": [
+          "other"
+        ],
+        "executives": [
+          "Newcombe Clark",
+          "Kevin Igoe-Miller",
+          "Robert Patrick Baird"
+        ],
+        "amendment": false
+      },
+      {
+        "accession": "0002168650-26-000001",
+        "company": "ThoughtLead Technologies Inc.",
+        "filed": "2026-12-08",
+        "state": "WA",
+        "city": "NEWCASTLE",
+        "industry": "Other Technology",
+        "incorporated": "2026",
+        "entity_type": "Corporation",
+        "offering_usd": 1000000,
+        "sold_usd": 525000,
+        "investors_so_far": 4,
+        "first_sale": "2026-11-23",
+        "securities": [
+          "option",
+          "security_on_exercise",
+          "other"
+        ],
+        "executives": [
+          "Michael David Stevens",
+          "Jake Michael James Stevens",
+          "Maxwell Peter Brennan van de Kamp"
+        ],
+        "amendment": false
+      },
+      {
+        "accession": "0002168951-26-000001",
+        "company": "Khora Audio, Inc.",
+        "filed": "2026-12-09",
+        "state": "CA",
+        "city": "San Francisco",
+        "industry": "Other Technology",
+        "incorporated": "2025",
+        "entity_type": "Corporation",
+        "offering_usd": null,
+        "sold_usd": 120000,
+        "investors_so_far": 4,
+        "first_sale": "2026-11-13",
+        "securities": [
+          "other"
+        ],
+        "executives": [
+          "Lucas Goncalves Franco",
+          "Carlos Eduardo Seo",
+          "Megan Wincho Wu"
+        ],
+        "amendment": false
+      },
+      {
+        "accession": "0002167668-26-000001",
+        "company": "Sierra Madre Systems, Inc.",
+        "filed": "2026-12-07",
+        "state": "CA",
+        "city": "LOS ANGELES",
+        "industry": "Other Technology",
+        "incorporated": "2026",
+        "entity_type": "Corporation",
+        "offering_usd": null,
+        "sold_usd": 595000,
+        "investors_so_far": 12,
+        "first_sale": "2026-10-23",
+        "securities": [
+          "other"
+        ],
+        "executives": [
+          "Caden Mitchell Felton"
+        ],
+        "amendment": false
+      }
+    ],
+    "cut_reasons": [
+      {
+        "reason": "amendment to an earlier notice",
+        "count": 498
+      },
+      {
+        "reason": "pooled investment fund, not an operating company",
+        "count": 484
+      },
+      {
+        "reason": "issuer state not in CA/NY/WA/MA/TX",
+        "count": 159
+      },
+      {
+        "reason": "industry \"...\" not in thesis",
+        "count": 94
+      },
+      {
+        "reason": "offering $ above $",
+        "count": 13
+      },
+      {
+        "reason": "offering $ below $",
+        "count": 12
+      },
+      {
+        "reason": "incorporated unknown, older than 3 years",
+        "count": 6
+      },
+      {
+        "reason": "incorporated older than 3 years",
+        "count": 1
+      }
+    ]
+  },
+  "status": {
+    "latest_day": "2026-12-11",
+    "days_loaded": [
+      {
+        "day": "2026-12-11",
+        "form_d_rows": 239
+      },
+      {
+        "day": "2026-12-10",
+        "form_d_rows": 281
+      },
+      {
+        "day": "2026-12-09",
+        "form_d_rows": 279
+      },
+      {
+        "day": "2026-12-08",
+        "form_d_rows": 293
+      },
+      {
+        "day": "2026-12-07",
+        "form_d_rows": 203
+      },
+      {
+        "day": "2026-12-04",
+        "form_d_rows": 305
+      },
+      {
+        "day": "2026-12-03",
+        "form_d_rows": 231
+      },
+      {
+        "day": "2026-12-02",
+        "form_d_rows": 269
+      },
+      {
+        "day": "2026-12-01",
+        "form_d_rows": 291
+      },
+      {
+        "day": "2026-11-30",
+        "form_d_rows": 182
+      }
+    ],
+    "filings": {
+      "parsed": 2345,
+      "queued": 199
+    },
+    "note": "EDGAR publishes each day's index after the market day ends, so the latest day is usually yesterday."
+  },
+  "breakdown": {
+    "window": {
+      "since": "2026-12-07",
+      "until": "2026-12-11"
+    },
+    "first_notices_from_operating_companies": 298,
+    "by_industry": [
+      {
+        "name": "Other Technology",
+        "count": 84
+      },
+      {
+        "name": "Other",
+        "count": 65
+      },
+      {
+        "name": "Residential",
+        "count": 26
+      },
+      {
+        "name": "Commercial",
+        "count": 25
+      },
+      {
+        "name": "Investing",
+        "count": 15
+      },
+      {
+        "name": "Other Real Estate",
+        "count": 13
+      },
+      {
+        "name": "Other Health Care",
+        "count": 11
+      },
+      {
+        "name": "Biotechnology",
+        "count": 9
+      },
+      {
+        "name": "Other Energy",
+        "count": 9
+      },
+      {
+        "name": "Other Banking and Financial Services",
+        "count": 8
+      },
+      {
+        "name": "Business Services",
+        "count": 7
+      },
+      {
+        "name": "Manufacturing",
+        "count": 6
+      },
+      {
+        "name": "Oil and Gas",
+        "count": 5
+      },
+      {
+        "name": "Restaurants",
+        "count": 2
+      },
+      {
+        "name": "Commercial Banking",
+        "count": 2
+      },
+      {
+        "name": "Retailing",
+        "count": 2
+      },
+      {
+        "name": "Pharmaceuticals",
+        "count": 2
+      },
+      {
+        "name": "Computers",
+        "count": 2
+      },
+      {
+        "name": "Agriculture",
+        "count": 2
+      },
+      {
+        "name": "Insurance",
+        "count": 1
+      },
+      {
+        "name": "REITS and Finance",
+        "count": 1
+      },
+      {
+        "name": "Energy Conservation",
+        "count": 1
+      }
+    ],
+    "by_state": [
+      {
+        "name": "CA",
+        "count": 68
+      },
+      {
+        "name": "TX",
+        "count": 29
+      },
+      {
+        "name": "NY",
+        "count": 27
+      },
+      {
+        "name": "GA",
+        "count": 11
+      },
+      {
+        "name": "MI",
+        "count": 11
+      },
+      {
+        "name": "FL",
+        "count": 11
+      },
+      {
+        "name": "CO",
+        "count": 10
+      },
+      {
+        "name": "MA",
+        "count": 9
+      },
+      {
+        "name": "DE",
+        "count": 9
+      },
+      {
+        "name": "IL",
+        "count": 8
+      },
+      {
+        "name": "PA",
+        "count": 8
+      },
+      {
+        "name": "OH",
+        "count": 7
+      },
+      {
+        "name": "A1",
+        "count": 6
+      },
+      {
+        "name": "NJ",
+        "count": 6
+      },
+      {
+        "name": "ID",
+        "count": 6
+      }
+    ]
+  },
+  "details": [
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0002168752-26-000001",
+        "cik": "2168752",
+        "entityName": "Atlas Fusion Inc.",
+        "entityType": "Corporation",
+        "yearOfInc": "2025",
+        "state": "WA",
+        "city": "SEATTLE",
+        "industryGroup": "Other Technology",
+        "investmentFundType": null,
+        "revenueRange": "Decline to Disclose",
+        "isAmendment": false,
+        "dateOfFirstSale": "2026-11-20",
+        "yetToOccur": false,
+        "securities": [
+          "equity"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": 6907299,
+        "totalSold": 6907275,
+        "totalRemaining": 24,
+        "investorsSoFar": 31,
+        "hasNonAccredited": false,
+        "minimumInvestment": 0,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "Joshua Flygare",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          },
+          {
+            "name": "Joshua Chapman",
+            "relationships": [
+              "Director"
+            ]
+          }
+        ],
+        "signedName": "Joshua Flygare",
+        "signedTitle": "Chief Executive Officer",
+        "signedDate": "2026-12-07",
+        "form": "D",
+        "filedDate": "2026-12-07"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/2168752/000216875226000001/0002168752-26-000001-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/2168752/000216875226000001/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2168752&type=D&dateb=&owner=include&count=40"
+      }
+    },
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0001973111-26-000004",
+        "cik": "1973111",
+        "entityName": "Freckle.io, Inc.",
+        "entityType": "Corporation",
+        "yearOfInc": "2023",
+        "state": "CA",
+        "city": "SAN FRANCISCO",
+        "industryGroup": "Other Technology",
+        "investmentFundType": null,
+        "revenueRange": "Decline to Disclose",
+        "isAmendment": false,
+        "dateOfFirstSale": "2026-11-23",
+        "yetToOccur": false,
+        "securities": [
+          "option"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": 6071429,
+        "totalSold": 2473400,
+        "totalRemaining": 3598029,
+        "investorsSoFar": 7,
+        "hasNonAccredited": false,
+        "minimumInvestment": 0,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "Nathan Alex Merzvinskis",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          }
+        ],
+        "signedName": "Nathan Alex Merzvinskis",
+        "signedTitle": "President",
+        "signedDate": "2026-12-08",
+        "form": "D",
+        "filedDate": "2026-12-08"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/1973111/000197311126000004/0001973111-26-000004-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/1973111/000197311126000004/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1973111&type=D&dateb=&owner=include&count=40"
+      }
+    },
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0002111060-26-000003",
+        "cik": "2111060",
+        "entityName": "ALCHEDATA AI, INC",
+        "entityType": "Corporation",
+        "yearOfInc": "2024",
+        "state": "CA",
+        "city": "SUNNYVALE",
+        "industryGroup": "Other Technology",
+        "investmentFundType": null,
+        "revenueRange": "Decline to Disclose",
+        "isAmendment": false,
+        "dateOfFirstSale": "2026-11-24",
+        "yetToOccur": false,
+        "securities": [
+          "other"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": 5000000,
+        "totalSold": 5000000,
+        "totalRemaining": 0,
+        "investorsSoFar": 1,
+        "hasNonAccredited": false,
+        "minimumInvestment": 0,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "Shuliang Ren",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          },
+          {
+            "name": "Fei Wang",
+            "relationships": [
+              "Executive Officer"
+            ]
+          }
+        ],
+        "signedName": "Shuliang Ren",
+        "signedTitle": "CEO",
+        "signedDate": "2026-12-04",
+        "form": "D",
+        "filedDate": "2026-12-07"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/2111060/000211106026000003/0002111060-26-000003-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/2111060/000211106026000003/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2111060&type=D&dateb=&owner=include&count=40"
+      }
+    },
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0002168064-26-000002",
+        "cik": "2168064",
+        "entityName": "Budner Performance Group, LLC",
+        "entityType": "Limited Liability Company",
+        "yearOfInc": "2025",
+        "state": "TX",
+        "city": "AUSTIN",
+        "industryGroup": "Business Services",
+        "investmentFundType": null,
+        "revenueRange": "Decline to Disclose",
+        "isAmendment": false,
+        "dateOfFirstSale": "2026-11-24",
+        "yetToOccur": false,
+        "securities": [
+          "equity",
+          "debt",
+          "option",
+          "security_on_exercise"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": 3000000,
+        "totalSold": 3000000,
+        "totalRemaining": 0,
+        "investorsSoFar": 3,
+        "hasNonAccredited": false,
+        "minimumInvestment": 0,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "Craig William Budner",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          },
+          {
+            "name": "William Ryan Budner",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          }
+        ],
+        "signedName": "William Ryan Budner",
+        "signedTitle": "Co-Founder, Manager and Chief Performance Officer",
+        "signedDate": "2026-12-08",
+        "form": "D",
+        "filedDate": "2026-12-08"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/2168064/000216806426000002/0002168064-26-000002-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/2168064/000216806426000002/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2168064&type=D&dateb=&owner=include&count=40"
+      }
+    },
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0002168713-26-000001",
+        "cik": "2168713",
+        "entityName": "Hedgerow AI, Inc.",
+        "entityType": "Corporation",
+        "yearOfInc": "2026",
+        "state": "MA",
+        "city": "CAMBRIDGE",
+        "industryGroup": "Other Technology",
+        "investmentFundType": null,
+        "revenueRange": "Decline to Disclose",
+        "isAmendment": false,
+        "dateOfFirstSale": "2026-12-01",
+        "yetToOccur": false,
+        "securities": [
+          "other"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": 2200000,
+        "totalSold": 1687500,
+        "totalRemaining": 512500,
+        "investorsSoFar": 2,
+        "hasNonAccredited": false,
+        "minimumInvestment": 0,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "Jami Friedman Leonelli",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          },
+          {
+            "name": "Jeffery Ciesielski",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          },
+          {
+            "name": "Andrew J. Meyer",
+            "relationships": [
+              "Director"
+            ]
+          }
+        ],
+        "signedName": "Jami Friedman Leonelli",
+        "signedTitle": "CEO",
+        "signedDate": "2026-12-09",
+        "form": "D",
+        "filedDate": "2026-12-09"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/2168713/000216871326000001/0002168713-26-000001-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/2168713/000216871326000001/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2168713&type=D&dateb=&owner=include&count=40"
+      }
+    },
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0002130106-26-000003",
+        "cik": "2130106",
+        "entityName": "Undeniable Health AI Inc.",
+        "entityType": "Corporation",
+        "yearOfInc": "2026",
+        "state": "NY",
+        "city": "WHITE PLAINS",
+        "industryGroup": "Other Technology",
+        "investmentFundType": null,
+        "revenueRange": "Decline to Disclose",
+        "isAmendment": false,
+        "dateOfFirstSale": "2026-11-11",
+        "yetToOccur": false,
+        "securities": [
+          "equity"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": 2000000,
+        "totalSold": 750000,
+        "totalRemaining": 1250000,
+        "investorsSoFar": 6,
+        "hasNonAccredited": false,
+        "minimumInvestment": 10000,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "Alex Chi-Bun Poon",
+            "relationships": [
+              "Executive Officer",
+              "Director",
+              "Promoter"
+            ]
+          },
+          {
+            "name": "Jason Scott Griffith",
+            "relationships": [
+              "Executive Officer",
+              "Director",
+              "Promoter"
+            ]
+          }
+        ],
+        "signedName": "Alex Chi-Bun Poon",
+        "signedTitle": "President",
+        "signedDate": "2026-12-08",
+        "form": "D",
+        "filedDate": "2026-12-10"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/2130106/000213010626000003/0002130106-26-000003-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/2130106/000213010626000003/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2130106&type=D&dateb=&owner=include&count=40"
+      }
+    },
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0002169048-26-000002",
+        "cik": "2169048",
+        "entityName": "SemGrav Inc.",
+        "entityType": "Corporation",
+        "yearOfInc": "2026",
+        "state": "TX",
+        "city": "AUSTIN",
+        "industryGroup": "Other Technology",
+        "investmentFundType": null,
+        "revenueRange": "Decline to Disclose",
+        "isAmendment": false,
+        "dateOfFirstSale": "2026-11-25",
+        "yetToOccur": false,
+        "securities": [
+          "option",
+          "other"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": 1500000,
+        "totalSold": 300000,
+        "totalRemaining": 1200000,
+        "investorsSoFar": 1,
+        "hasNonAccredited": false,
+        "minimumInvestment": 25000,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "Christophor Ryan Sharkey",
+            "relationships": [
+              "Executive Officer"
+            ]
+          },
+          {
+            "name": "Glenn Curtis Siemens",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          },
+          {
+            "name": "Devin Lee Hargrove",
+            "relationships": [
+              "Executive Officer"
+            ]
+          },
+          {
+            "name": "Jonathan Allen Raybon",
+            "relationships": [
+              "Executive Officer"
+            ]
+          }
+        ],
+        "signedName": "Christophor Ryan Sharkey",
+        "signedTitle": "Chief Business Officer",
+        "signedDate": "2026-12-08",
+        "form": "D",
+        "filedDate": "2026-12-08"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/2169048/000216904826000002/0002169048-26-000002-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/2169048/000216904826000002/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2169048&type=D&dateb=&owner=include&count=40"
+      }
+    },
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0002168462-26-000001",
+        "cik": "2168462",
+        "entityName": "Kivanti, Inc.",
+        "entityType": "Corporation",
+        "yearOfInc": "2026",
+        "state": "CA",
+        "city": "Los Altos",
+        "industryGroup": "Computers",
+        "investmentFundType": null,
+        "revenueRange": "No Revenues",
+        "isAmendment": false,
+        "dateOfFirstSale": "2026-11-15",
+        "yetToOccur": false,
+        "securities": [
+          "option",
+          "security_on_exercise",
+          "other"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": 1500000,
+        "totalSold": 1500000,
+        "totalRemaining": 0,
+        "investorsSoFar": 3,
+        "hasNonAccredited": false,
+        "minimumInvestment": 500000,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "Noam Geri",
+            "relationships": [
+              "Executive Officer",
+              "Director",
+              "Promoter"
+            ]
+          },
+          {
+            "name": "Zvi Reznic",
+            "relationships": [
+              "Executive Officer",
+              "Director",
+              "Promoter"
+            ]
+          },
+          {
+            "name": "Meir Feder",
+            "relationships": [
+              "Promoter"
+            ]
+          }
+        ],
+        "signedName": "Noam Geri",
+        "signedTitle": "President",
+        "signedDate": "2026-12-07",
+        "form": "D",
+        "filedDate": "2026-12-07"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/2168462/000216846226000001/0002168462-26-000001-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/2168462/000216846226000001/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2168462&type=D&dateb=&owner=include&count=40"
+      }
+    },
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0002167774-26-000001",
+        "cik": "2167774",
+        "entityName": "SOULIX",
+        "entityType": "Corporation",
+        "yearOfInc": "2025",
+        "state": "CA",
+        "city": "SANTA CLARA",
+        "industryGroup": "Other Technology",
+        "investmentFundType": null,
+        "revenueRange": "No Revenues",
+        "isAmendment": false,
+        "dateOfFirstSale": "2025-05-10",
+        "yetToOccur": false,
+        "securities": [
+          "option"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": 1400000,
+        "totalSold": 1400000,
+        "totalRemaining": 0,
+        "investorsSoFar": 9,
+        "hasNonAccredited": false,
+        "minimumInvestment": 0,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "SAKET BHATIA",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          }
+        ],
+        "signedName": "Alia Crowley",
+        "signedTitle": "Representative",
+        "signedDate": "2026-12-10",
+        "form": "D",
+        "filedDate": "2026-12-11"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/2167774/000216777426000001/0002167774-26-000001-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/2167774/000216777426000001/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2167774&type=D&dateb=&owner=include&count=40"
+      }
+    },
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0002166837-26-000001",
+        "cik": "2166837",
+        "entityName": "Friend Analytico, Inc.",
+        "entityType": "Corporation",
+        "yearOfInc": "2026",
+        "state": "NY",
+        "city": "NEW YORK",
+        "industryGroup": "Other Technology",
+        "investmentFundType": null,
+        "revenueRange": "Decline to Disclose",
+        "isAmendment": false,
+        "dateOfFirstSale": "2026-12-09",
+        "yetToOccur": false,
+        "securities": [
+          "other"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": 1000000,
+        "totalSold": 25000,
+        "totalRemaining": 975000,
+        "investorsSoFar": 1,
+        "hasNonAccredited": false,
+        "minimumInvestment": 0,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "Newcombe Clark",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          },
+          {
+            "name": "Kevin Igoe-Miller",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          },
+          {
+            "name": "Robert Patrick Baird",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          }
+        ],
+        "signedName": "Robert Patrick Baird",
+        "signedTitle": "Treasurer and Chief Operating Officer",
+        "signedDate": "2026-12-09",
+        "form": "D",
+        "filedDate": "2026-12-10"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/2166837/000216683726000001/0002166837-26-000001-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/2166837/000216683726000001/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2166837&type=D&dateb=&owner=include&count=40"
+      }
+    },
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0002168650-26-000001",
+        "cik": "2168650",
+        "entityName": "ThoughtLead Technologies Inc.",
+        "entityType": "Corporation",
+        "yearOfInc": "2026",
+        "state": "WA",
+        "city": "NEWCASTLE",
+        "industryGroup": "Other Technology",
+        "investmentFundType": null,
+        "revenueRange": "Decline to Disclose",
+        "isAmendment": false,
+        "dateOfFirstSale": "2026-11-23",
+        "yetToOccur": false,
+        "securities": [
+          "option",
+          "security_on_exercise",
+          "other"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": 1000000,
+        "totalSold": 525000,
+        "totalRemaining": 475000,
+        "investorsSoFar": 4,
+        "hasNonAccredited": false,
+        "minimumInvestment": 5000,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "Michael David Stevens",
+            "relationships": [
+              "Executive Officer",
+              "Director",
+              "Promoter"
+            ]
+          },
+          {
+            "name": "Jake Michael James Stevens",
+            "relationships": [
+              "Executive Officer",
+              "Director",
+              "Promoter"
+            ]
+          },
+          {
+            "name": "Maxwell Peter Brennan van de Kamp",
+            "relationships": [
+              "Executive Officer",
+              "Director",
+              "Promoter"
+            ]
+          }
+        ],
+        "signedName": "Michael David Stevens",
+        "signedTitle": "Chief Executive Officer",
+        "signedDate": "2026-12-08",
+        "form": "D",
+        "filedDate": "2026-12-08"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/2168650/000216865026000001/0002168650-26-000001-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/2168650/000216865026000001/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2168650&type=D&dateb=&owner=include&count=40"
+      }
+    },
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0002168951-26-000001",
+        "cik": "2168951",
+        "entityName": "Khora Audio, Inc.",
+        "entityType": "Corporation",
+        "yearOfInc": "2025",
+        "state": "CA",
+        "city": "San Francisco",
+        "industryGroup": "Other Technology",
+        "investmentFundType": null,
+        "revenueRange": "No Revenues",
+        "isAmendment": false,
+        "dateOfFirstSale": "2026-11-13",
+        "yetToOccur": false,
+        "securities": [
+          "other"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": null,
+        "totalSold": 120000,
+        "totalRemaining": null,
+        "investorsSoFar": 4,
+        "hasNonAccredited": false,
+        "minimumInvestment": 0,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "Lucas Goncalves Franco",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          },
+          {
+            "name": "Carlos Eduardo Seo",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          },
+          {
+            "name": "Megan Wincho Wu",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          }
+        ],
+        "signedName": "Lucas Goncalves Franco",
+        "signedTitle": "CEO & President",
+        "signedDate": "2026-12-08",
+        "form": "D",
+        "filedDate": "2026-12-09"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/2168951/000216895126000001/0002168951-26-000001-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/2168951/000216895126000001/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2168951&type=D&dateb=&owner=include&count=40"
+      }
+    },
+    {
+      "status": "parsed",
+      "error": null,
+      "filing": {
+        "accession": "0002167668-26-000001",
+        "cik": "2167668",
+        "entityName": "Sierra Madre Systems, Inc.",
+        "entityType": "Corporation",
+        "yearOfInc": "2026",
+        "state": "CA",
+        "city": "LOS ANGELES",
+        "industryGroup": "Other Technology",
+        "investmentFundType": null,
+        "revenueRange": "Decline to Disclose",
+        "isAmendment": false,
+        "dateOfFirstSale": "2026-10-23",
+        "yetToOccur": false,
+        "securities": [
+          "other"
+        ],
+        "exemptions": [
+          "06b"
+        ],
+        "totalOffering": null,
+        "totalSold": 595000,
+        "totalRemaining": null,
+        "investorsSoFar": 12,
+        "hasNonAccredited": false,
+        "minimumInvestment": 5000,
+        "salesCommission": 0,
+        "findersFee": 0,
+        "hasBroker": false,
+        "relatedPersons": [
+          {
+            "name": "Caden Mitchell Felton",
+            "relationships": [
+              "Executive Officer",
+              "Director"
+            ]
+          }
+        ],
+        "signedName": "Caden Mitchell Felton",
+        "signedTitle": "CEO",
+        "signedDate": "2026-12-04",
+        "form": "D",
+        "filedDate": "2026-12-07"
+      },
+      "links": {
+        "filing_index": "https://www.sec.gov/Archives/edgar/data/2167668/000216766826000001/0002167668-26-000001-index.htm",
+        "form_xml": "https://www.sec.gov/Archives/edgar/data/2167668/000216766826000001/primary_doc.xml",
+        "all_form_d_by_issuer": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2167668&type=D&dateb=&owner=include&count=40"
+      }
+    }
+  ]
+}

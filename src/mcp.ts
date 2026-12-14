@@ -168,7 +168,7 @@ async function callTool(env: Env, name: string, a: Json): Promise<Json> {
       const v = check(f, screen);
       if (v.pass) passed.push(f);
       else {
-        const k = v.reasons[0].replace(/\$[\d,]+/g, "$").replace(/filed \S+/, "filed").replace(/incorporated \S+/, "incorporated").replace(/state \S+/, "state").replace(/"[^"]*"/, '"..."');
+        const k = v.reasons[0].replace(/\$[\d,]+/g, "$").replace(/filed \S+/, "filed").replace(/incorporated (over 5 years|within 5 years|year unknown|\S+)/, "incorporated").replace(/state \S+/, "state").replace(/"[^"]*"/, '"..."');
         cut.set(k, (cut.get(k) ?? 0) + 1);
       }
     }

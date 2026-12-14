@@ -41,7 +41,7 @@ describe("parseFormD", () => {
     expect(f.exemptions).toEqual(["06c", "3C", "3C.7"]);
     expect(f.salesCommission).toBe(1_500_000);
     expect(f.hasBroker).toBe(true);
-    expect(f.yearOfInc).toBeNull();
+    expect(f.yearOfInc).toBe("over 5 years");
     expect(f.signedName).toBe("Cara Example & Co");
   });
 

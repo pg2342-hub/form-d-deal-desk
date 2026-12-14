@@ -136,7 +136,11 @@ export function parseFormD(xml: string, accession: string): FormD {
     cik: (text(issuer, "cik") ?? "").replace(/^0+/, ""),
     entityName: text(issuer, "entityName") ?? "",
     entityType: text(issuer, "entityType"),
-    yearOfInc: text(yearBlock, "value") ?? (yearBlock && /withinFiveYears/.test(yearBlock) ? "within 5 years" : null),
+    yearOfInc:
+      text(yearBlock, "value") ??
+      (yearBlock && truthy(text(yearBlock, "overFiveYears")) ? "over 5 years" : null) ??
+      (yearBlock && truthy(text(yearBlock, "withinFiveYears")) ? "within 5 years" : null) ??
+      (yearBlock && truthy(text(yearBlock, "yetToBeFormed")) ? "yet to be formed" : null),
     state: text(addr, "stateOrCountry"),
     city: text(addr, "city"),
     industryGroup: text(industry, "industryGroupType"),
