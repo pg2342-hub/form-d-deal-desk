@@ -263,7 +263,7 @@ def build(snapshot: dict, labels: dict, css: str) -> str:
     <div><h3>Connection</h3><p>The server added as a custom MCP connection, with four read-only tools: search_raises, get_filing, industry_breakdown, desk_status.</p></div>
     <div><h3>Skill</h3><p>form-d-deal-screen holds the fund's thesis and how to write a brief: up to five companies, a fit call with a reason, never contact a founder.</p></div>
     <div><h3>Morning routine</h3><p>Weekdays at 7:30 AM Pacific it screens the latest published day. On Fridays it adds a weekly note with counts and the busiest industries.</p></div>
-    <div><h3>Deal board app</h3><p>A board built in Sauna from the same connection: New, Looking, Meeting set and Passed, with a reason asked for every pass.</p></div>
+    <div><h3>Deal board app</h3><p>A private Sauna app on the same connection: New, Looking, Meeting set and Passed, a reason required for every pass, and a Pull this week button that adds new raises. Its counts come from the server, never typed.</p></div>
   </div>
 
   <h2 id="split">Code decides, the model judges</h2>
@@ -271,7 +271,7 @@ def build(snapshot: dict, labels: dict, css: str) -> str:
     <div><h3>In code, every time</h3><ul><li>State, industry, round size and age of the company</li><li>Amendments and pooled funds removed</li><li>Every number read straight from the filing</li><li>Counts of why each filing was cut</li></ul></div>
     <div><h3>By Sauna, on what passes</h3><ul><li>What the company does, from the web</li><li>Strong, maybe or pass, with a reason</li><li>What it could not verify, said out loud</li><li>Nothing sent to anyone outside the fund</li></ul></div>
   </div>
-  <p class="note">Every dollar figure, investor count and year in Sauna's review of this week was checked against the server's own output: all match.</p>
+  <p class="note">Every dollar figure, investor count and year in Sauna's review of this week was checked against the server's own output: all match. Judgment is less stable than the numbers. When Sauna judged the same 13 again to seed the deal board, both strong fits held and 2 maybes came back strong, so a pilot should have someone mark each pick as useful or not from day one.</p>
 
   <h2 id="week">The week's first notices, by industry</h2>
   <p class="note">{snapshot['breakdown']['first_notices_from_operating_companies']} first notices from operating companies, Dec 7 to 11, from industry_breakdown. Top six industries:</p>
