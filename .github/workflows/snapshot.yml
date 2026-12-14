@@ -1,0 +1,16 @@
+name: Snapshot a screen
+on:
+  workflow_dispatch:
+    inputs:
+      since: { description: "YYYY-MM-DD", required: true }
+      until: { description: "YYYY-MM-DD", required: true }
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/snapshot.mjs "${{ inputs.since }}" "${{ inputs.until }}" screen.json
+      - uses: actions/upload-artifact@v4
+        with: { name: screen, path: screen.json }
