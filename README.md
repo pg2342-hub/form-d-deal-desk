@@ -11,13 +11,13 @@ A live, read-only MCP server that reads every new SEC Form D filing (the notice 
 
 | Step | Filings left |
 |---|---|
-| Form D notices filed | 1,280 |
+| Form D notices screened | 1,280 |
 | First notices, not amendments | 782 |
 | Operating companies, not pooled funds | 298 |
 | In CA, NY, WA, MA or TX | 139 |
 | In the fund's industries | 45 |
-| Raising $1M to $8M | 20 |
-| Incorporated in the last 3 years | **13** |
+| Raising $1M to $8M, or size not stated | 20 |
+| Incorporated within 3 years of filing | **13** |
 
 The assistant (Sauna, with this server connected and the skill installed) read the 13, looked each company up and called 2 strong fits and 7 maybes. Every dollar figure, investor count and year in its review matched the server's output. The recorded run is in [`results/`](results/).
 
@@ -25,16 +25,16 @@ The assistant (Sauna, with this server connected and the skill installed) read t
 
 | Tool | What it does |
 |---|---|
-| `search_raises` | Applies hard rules in code (states, industry groups, round size, amount sold, years since incorporation, equity only, amendments, funds) over a window of days. Returns each passing company and counts of why the rest were cut. |
+| `search_raises` | Applies hard rules in code (states, industry groups, round size, amount sold, years since incorporation, amendments, funds; optionally equity, options or convertibles only) over a window of days. Returns each passing company and counts of why the rest were cut. |
 | `get_filing` | The full parsed Form D for one accession number: offering terms, exemptions, sales compensation, every related person and role, the signer, EDGAR links. |
 | `industry_breakdown` | First notices from operating companies by industry and by state. |
 | `desk_status` | Which EDGAR days are loaded and how many filings are parsed or queued. |
 
-All tools are read-only. Nothing in the server writes outside its own database or contacts anyone.
+All tools are read-only. The server writes only to its own database and contacts no one except SEC EDGAR.
 
 ## How it works
 
-- A Cloudflare Worker with a D1 database. A cron every 5 minutes reads up to two unread EDGAR daily indexes (form index first, company index as the fallback, since EDGAR stopped publishing some form indexes in December 2026), queues every Form D and Form D/A, and parses a batch of `primary_doc.xml` files.
+- A Cloudflare Worker with a D1 database. A cron every 5 minutes reads up to two unread EDGAR daily indexes (form index first, company index as the fallback, since EDGAR did not publish a form index for some days in December 2026), queues every Form D and Form D/A, and parses a batch of `primary_doc.xml` files.
 - A day EDGAR has not published yet is recorded as missing and retried 6 hours later. SEC errors are reported, never thrown, so one bad day does not stop the rest.
 - The rules run in code on parsed fields, so a model only reads the few filings that pass and spends its judgment on fit.
 
@@ -52,7 +52,7 @@ All tools are read-only. Nothing in the server writes outside its own database o
 ```
 npm ci
 npm test          # 20 tests on fixture filings
-npx wrangler d1 create form-d-deal-desk
+npx wrangler d1 create form-d-deal-desk   # paste the new database_id into wrangler.toml
 npx wrangler d1 execute form-d-deal-desk --remote --file schema.sql
 npx wrangler secret put SEC_USER_AGENT   # "Your Name you@example.com", required by SEC
 npx wrangler secret put ADMIN_TOKEN

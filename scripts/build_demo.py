@@ -70,13 +70,13 @@ def build(snapshot: dict, labels: dict, css: str) -> str:
         return sum(c["count"] for c in cuts if c["reason"].startswith(prefix))
 
     steps = [
-        ("Form D notices filed", scanned, None),
+        ("Form D notices screened", scanned, None),
         ("First notices, not amendments", None, cut("amendment")),
         ("Operating companies, not pooled funds", None, cut("pooled")),
         ("In CA, NY, WA, MA or TX", None, cut("issuer state")),
         ("In the fund's industries", None, cut("industry")),
-        ("Raising $1M to $8M", None, cut("offering")),
-        ("Incorporated in the last 3 years", None, cut("incorporated")),
+        ("Raising $1M to $8M, or size not stated", None, cut("offering")),
+        ("Incorporated within 3 years of filing", None, cut("incorporated")),
     ]
     left = scanned
     fun = []
@@ -163,6 +163,7 @@ def build(snapshot: dict, labels: dict, css: str) -> str:
 .b-strong{{background:var(--green-wash);color:var(--green);border-color:var(--green-wash)}}
 .b-maybe{{border-color:var(--ink);color:var(--ink)}}
 .b-unknown{{border:1px dashed var(--ink);color:var(--ink)}}
+.legend .unk{{border:1.5px dashed var(--ink)}}
 .b-pass{{background:var(--ink);color:var(--paper);border-color:var(--ink)}}
 .ddp{{border-left:1px solid var(--rule);padding:20px 22px;font-size:14px}}
 .ddp h3{{margin:8px 0 4px;font:300 24px/1.2 var(--serif)}}
@@ -213,12 +214,12 @@ def build(snapshot: dict, labels: dict, css: str) -> str:
 </div>
 
 <section class="verdict" aria-labelledby="verdict-h">
-  <div class="vhead"><h2 id="verdict-h">One real week: Dec 7 to 11, 2026</h2><p>Example fund rules: <b>CA, NY, WA, MA or TX; $1M to $8M; software industries; incorporated in the last 3 years</b></p></div>
+  <div class="vhead"><h2 id="verdict-h">One real week: Dec 7 to 11, 2026</h2><p>Example fund rules: <b>CA, NY, WA, MA or TX; $1M to $8M; technology and business services industries; incorporated within 3 years</b></p></div>
   <div class="sumbar">
     <div><b>{scanned:,}</b><span>Form D filings screened</span></div>
     <div><b>{passed}</b><span>passed the fund's rules</span></div>
     <div><b>{strong}</b><span>strong fits, by Sauna</span></div>
-    <div><b>{maybe}</b><span>maybes worth a look</span></div>
+    <div><b>{maybe}</b><span>maybes, 1 of them can't tell</span></div>
   </div>
   <div style="padding:16px 24px 0"><div class="seg" role="radiogroup" aria-label="Which companies to show">
     <button type="button" role="radio" aria-checked="true" data-f="top">Sauna's top five&nbsp; <span>5</span></button>
@@ -228,13 +229,13 @@ def build(snapshot: dict, labels: dict, css: str) -> str:
     <div class="board" id="board">{''.join(tiles)}</div>
     <div class="ddp" id="panel" aria-live="polite"></div>
   </div>
-  <div class="legend"><span><i class="pass"></i>Strong</span><span><i class="fail"></i>Maybe</span><span><i class="crit"></i>Pass</span><span>Each tile is one filing. Select one to read Sauna's reasoning and open it on EDGAR.</span></div>
+  <div class="legend"><span><i class="pass"></i>Strong</span><span><i class="fail"></i>Maybe</span><span><i class="unk"></i>Can't tell</span><span><i class="crit"></i>Pass</span><span>Each tile is one filing. Select one to read Sauna's reasoning and open it on EDGAR.</span></div>
 </section>
 
 <div class="layout">
 <div class="content">
   <h2 id="why">Why a deal desk</h2>
-  <p class="point">About 250 Form D notices land on EDGAR every business day. A new one is often the first public sign that a startup raised money, and most are noise for any one fund: amendments, pooled funds, real estate, the wrong city. <b>The server applies the fund's hard rules in code, so the model only reads the few that pass</b> and spends its judgment on fit, not on filtering a thousand rows.</p>
+  <p class="point">About 250 Form D notices land on EDGAR every business day. A new one is often the first public sign that a startup raised money, and most are noise for any one fund: amendments, pooled funds, real estate, the wrong state. <b>The server applies the fund's hard rules in code, so the model only reads the few that pass</b> and spends its judgment on fit, not on filtering a thousand rows.</p>
 
   <h2 id="funnel">Where the {scanned:,} filings went</h2>
   <p class="note">Each rule removes filings in the order the code checks it. Bars are to scale.</p>
@@ -281,7 +282,7 @@ def build(snapshot: dict, labels: dict, css: str) -> str:
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#verdict-h">The week's board</a><a href="#why">Why a deal desk</a><a href="#funnel">Where the filings went</a><a href="#try">Try the server</a><a href="#sauna">Set up inside Sauna</a><a href="#split">Code and model</a></nav>
   <div><h3>Data</h3><p>Filings are real and public, from SEC EDGAR (Form D, daily indexes, Dec 7 to 11, 2026). The fund, "Northline Seed", and its rules are invented for the example. Fit calls and what each company does come from Sauna's recorded review, which used web search; they are opinions, not checked facts.</p></div>
-  <div><h3>Run it yourself</h3><p>Cloudflare Workers and D1, TypeScript. Tests use fixture filings.</p><pre>npm ci
+  <div><h3>Run it yourself</h3><p>Cloudflare Workers and D1, TypeScript. Tests use fixture filings. The README covers the database and secrets.</p><pre>npm ci
 npm test
 npx wrangler deploy</pre></div>
   <div><a class="pill" href="https://github.com/pg2342-hub/form-d-deal-desk">Code on GitHub</a></div>
@@ -299,7 +300,7 @@ function show(acc){{
  const d=DATA[acc];if(!d)return;
  tiles.forEach(t=>t.setAttribute('aria-current',String(t.dataset.acc===acc)));
  panel.innerHTML=`<span class="badge b-${{tiles.find(t=>t.dataset.acc===acc).dataset.fit}}">${{esc(d.fit)}}</span><h3>${{esc(d.name)}}</h3><p>${{esc(d.does)}}.${{d.why?' '+esc(d.why):''}}</p>
- <dl><dt>Where</dt><dd>${{esc(d.loc)}}</dd><dt>Industry</dt><dd>${{esc(d.industry)}}</dd><dt>Round</dt><dd>${{esc(d.sold)}} sold of ${{esc(d.offer)}}</dd><dt>Investors</dt><dd>${{d.investors}} so far</dd><dt>Incorporated</dt><dd>${{esc(d.inc)}}</dd><dt>First sale</dt><dd>${{esc(d.first_sale)}}</dd><dt>Filed</dt><dd>${{esc(d.filed)}}</dd><dt>People named</dt><dd>${{d.execs}}</dd></dl>
+ <dl><dt>Where</dt><dd>${{esc(d.loc)}}</dd><dt>Industry</dt><dd>${{esc(d.industry)}}</dd><dt>Round</dt><dd>${{esc(d.sold)}} sold of ${{esc(d.offer)}}</dd><dt>Investors</dt><dd>${{d.investors}} so far</dd><dt>Incorporated</dt><dd>${{esc(d.inc)}}</dd><dt>First sale</dt><dd>${{esc(d.first_sale)}}</dd><dt>Filed</dt><dd>${{esc(d.filed)}}</dd><dt>Executives named</dt><dd>${{esc(d.execs)}}</dd></dl>
  <a class="pill" href="${{esc(d.edgar)}}" target="_blank" rel="noopener">Open the filing on EDGAR</a>`;
 }}
 tiles.forEach(t=>t.addEventListener('click',()=>show(t.dataset.acc)));
@@ -312,7 +313,7 @@ const out=document.getElementById('live-out'),run=document.getElementById('run')
 const money=n=>n==null?'no set size':n>=1e6?'$'+(n/1e6).toFixed(2).replace(/\\.?0+$/,'')+'M':n>=1e3?'$'+Math.round(n/1e3).toLocaleString()+'K':'$'+n;
 async function call(name,args){{
  const r=await fetch(EP,{{method:'POST',headers:{{'content-type':'application/json',accept:'application/json, text/event-stream'}},body:JSON.stringify({{jsonrpc:'2.0',id:1,method:'tools/call',params:{{name,arguments:args}}}})}});
- const j=await r.json();if(j.error)throw new Error(j.error.message);return JSON.parse(j.result.content[0].text);
+ const j=await r.json();if(j.error)throw new Error(j.error.message);if(j.result.isError)throw new Error(j.result.content[0].text);return JSON.parse(j.result.content[0].text);
 }}
 run.addEventListener('click',async()=>{{
  const days=+document.querySelector('[data-days][aria-checked=true]').dataset.days;
@@ -322,7 +323,7 @@ run.addEventListener('click',async()=>{{
  try{{
   const s=await call('search_raises',args);
   const rows=(s.results||[]).map(r=>`<tr><td><b>${{esc(r.company)}}</b><div class="ch">${{esc(r.city||'')}}, ${{esc(r.state||'')}} · ${{esc(r.industry||'')}}</div></td><td class="n">${{money(r.sold_usd)}} of ${{money(r.offering_usd)}}</td><td class="n">${{esc(r.incorporated||'')}}</td><td class="n">${{esc(r.filed)}}</td></tr>`).join('');
-  const top=(s.cut_reasons||[]).slice(0,3).map(c=>`${{c.count.toLocaleString()}} ${{esc(c.reason.replace(/"\\.\\.\\."/,'').replace(/\\$ /g,''))}}`).join('; ');
+  const top=(s.cut_reasons||[]).slice(0,3).map(c=>`${{c.count.toLocaleString()}} ${{esc(c.reason.replace(/"\\.\\.\\."/,'').replace(/ ?\\$ ?/g,' ').trim())}}`).join('; ');
   out.innerHTML=`<p class="lsum"><b>${{s.scanned.toLocaleString()}}</b> filings from ${{esc(s.window.since)}} to ${{esc(s.window.until)}}; <b>${{s.passed}}</b> passed${{s.passed>(s.results||[]).length?`, first ${{s.results.length}} shown`:''}}.${{top?' Most cut: '+top+'.':''}}</p>`+(rows?`<div class="scroll"><table class="t"><thead><tr><th>Company</th><th>Sold of round</th><th>Inc.</th><th>Filed</th></tr></thead><tbody>${{rows}}</tbody></table></div>`:'<p>No filing passed these rules in this window.</p>');
  }}catch(e){{out.innerHTML='<p class="lsum">The server did not answer ('+esc(e.message)+'). The recorded week above is unchanged.</p>';}}
  run.disabled=false;run.textContent='Run the screen';
