@@ -1,0 +1,279 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form D Deal Desk</title>
+<meta name="description" content="A live MCP server over SEC Form D filings, set up inside Sauna as a seed fund's deal desk. In the week of Dec 7 to 11, 2026 it screened 1,280 filings; 13 passed the fund's rules and Sauna called 2 strong fits.">
+<style>
+/* Shared demo layout, copied from the approved pilots. Keep it; add page-specific rules below it. */
+
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:38em}
+/* verdict: the same 25 cases under the same gate, one square per case */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow,.arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em 5.5em;align-items:center;gap:20px;padding:22px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b,.awho b{display:block;font:300 20px/1.2 var(--serif)}
+.vwho span,.awho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}
+.cell{display:block;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:300 44px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* page body: content and a side column */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.point{font-size:17px;max-width:40em;margin:0}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
+#cases tr.lit td{background:var(--green-wash)}
+#cases tr{scroll-margin-top:24px}
+.abl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.arow+.arow{border-top:1px solid var(--rule-soft)}
+.ascore{font:400 15px/1 var(--sans);color:var(--ink-2)}
+.ascore b{font:300 30px/1 var(--serif);color:var(--ink)}
+.ascore span{display:block;font-size:13px;margin-top:4px}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule div{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:#f7f7f5}
+.rule div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule h3{margin:0 0 6px;font:300 22px/1.2 var(--serif)}
+.rule p{margin:0 0 10px;font-size:15px;opacity:.85}
+.rule ul{margin:0;font-size:15px}
+.rule div:last-child li::marker{color:rgb(244 242 236/.6)}
+.sev{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--rule)}
+.sev-critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sev-low{color:var(--ink-2)}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px;order:2}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .arow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .arow .strip{grid-column:1/-1;grid-row:2}
+ .ascore{grid-column:2;grid-row:1}
+ .rule{grid-template-columns:1fr}
+}
+@media (max-width:640px){.vrow,.arow{padding:18px}.vhead{padding:16px 18px}.strip{gap:3px}.tx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+
+/* ---- page-specific rules ---- */
+.sumbar{display:flex;flex-wrap:wrap;gap:10px 36px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.sumbar div b{display:block;font:300 40px/1 var(--serif);font-variant-numeric:tabular-nums}
+.sumbar div span{color:var(--ink-2);font-size:13px}
+.boardwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;padding:18px 24px 22px}
+.ddt{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s}
+.ddt:hover,.ddt:focus-visible,.ddt[aria-current=true]{transform:translateY(-2px);box-shadow:0 8px 16px -10px rgb(27 26 23/.45)}
+.ddt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ddt[aria-current=true]{border-color:var(--ink)}
+.ddt[hidden]{display:none}
+.ddt b{font:300 19px/1.2 var(--serif)}
+.ddt .loc,.ddt .does{color:var(--ink-2);font-size:13px;line-height:1.35}
+.ddt .amt{font-size:14px}.ddt .amt em{font-style:normal;font-weight:500}
+.badge{align-self:flex-start;font:500 11px/1 var(--mono);letter-spacing:.06em;padding:5px 8px;border-radius:999px;border:1px solid var(--rule)}
+.b-strong{background:var(--green-wash);color:var(--green);border-color:var(--green-wash)}
+.b-maybe{border-color:var(--ink);color:var(--ink)}
+.b-unknown{border:1px dashed var(--ink);color:var(--ink)}
+.b-pass{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.ddp{border-left:1px solid var(--rule);padding:20px 22px;font-size:14px}
+.ddp h3{margin:8px 0 4px;font:300 24px/1.2 var(--serif)}
+.ddp p{margin:0 0 10px;color:var(--ink-2)}
+.ddp dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0}
+.ddp dt{color:var(--ink-2)}.ddp dd{margin:0;font-variant-numeric:tabular-nums}
+.funnel{width:100%;height:auto;display:block;margin:8px 0 0}
+.funnel .fl{font:400 14px var(--sans);fill:var(--ink)}
+.funnel .fn{font:500 14px var(--mono);fill:var(--ink)}
+.funnel .fc{font:400 13px var(--mono);fill:var(--ink-2)}
+.funnel .fb{fill:var(--ink-2);opacity:.35}
+.funnel .fb.pass{fill:var(--ink);opacity:1}
+.funnel .fb.last{fill:var(--green);opacity:1}
+.pieces{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.pieces div{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 20px}
+.pieces h3{margin:0 0 6px;font:300 21px/1.2 var(--serif)}
+.pieces p{margin:0;font-size:15px;color:var(--ink-2)}
+.live{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:20px 22px}
+.live .ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.live .seg{margin:0}
+.run{min-height:38px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:500 14px/1 var(--sans);cursor:pointer}
+.run[disabled]{opacity:.5;cursor:wait}
+#live-out{margin-top:16px;font-size:14px}
+#live-out .lsum{color:var(--ink-2);margin:0 0 10px}
+#live-out table{width:100%}
+.endpoint{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--ink-2)}
+.endpoint code{font:400 13px var(--mono);background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;overflow-wrap:anywhere;color:var(--ink)}
+.copy{min-height:30px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);font:500 13px/1 var(--sans);cursor:pointer}
+.ibars{display:grid;gap:6px;margin-top:10px;max-width:560px}
+.ib{display:grid;grid-template-columns:13em minmax(0,1fr) 3em;align-items:center;gap:10px;font-size:14px}
+.ib i{display:block;height:14px;border-radius:3px;background:var(--ink-2);opacity:.4}
+.ib b{font:500 13px var(--mono);text-align:right}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.split div{border:1px solid var(--rule);border-radius:16px;padding:18px 20px;background:#f7f7f5}
+.split h3{margin:0 0 6px;font:300 21px/1.2 var(--serif)}
+.split ul{margin:0;padding-left:18px;font-size:15px}
+@media (max-width:1000px){.boardwrap{grid-template-columns:minmax(0,1fr)}.ddp{border-left:0;border-top:1px solid var(--rule)}}
+@media (max-width:640px){.board{padding:14px 18px;grid-template-columns:1fr 1fr}.sumbar{padding:16px 18px;gap:10px 24px}.sumbar div b{font-size:32px}
+ .pieces,.split{grid-template-columns:1fr}.ib{grid-template-columns:8.5em minmax(0,1fr) 2.5em}
+ .funnel .fl{font-size:17px}.funnel .fn,.funnel .fc{font-size:16px}}
+@media (max-width:420px){.board{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ddt{transition:none}}
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/form-d-deal-desk">Code on GitHub</a></header><!-- /demo-chrome -->
+<main>
+
+<div class="head">
+<h1>Form D Deal Desk</h1>
+<p class="lead">A live MCP server that reads every new private-raise notice (SEC Form D) as EDGAR publishes it and screens each one against a seed fund's rules. Connected to Sauna, an AI teammate, with a skill, a weekday morning routine and a deal board app, it gives a partner a short list of new raises to look at each morning.</p>
+</div>
+
+<section class="verdict" aria-labelledby="verdict-h">
+  <div class="vhead"><h2 id="verdict-h">One real week: Dec 7 to 11, 2026</h2><p>Example fund rules: <b>CA, NY, WA, MA or TX; $1M to $8M; software industries; incorporated in the last 3 years</b></p></div>
+  <div class="sumbar">
+    <div><b>1,280</b><span>Form D filings screened</span></div>
+    <div><b>13</b><span>passed the fund's rules</span></div>
+    <div><b>2</b><span>strong fits, by Sauna</span></div>
+    <div><b>7</b><span>maybes worth a look</span></div>
+  </div>
+  <div style="padding:16px 24px 0"><div class="seg" role="radiogroup" aria-label="Which companies to show">
+    <button type="button" role="radio" aria-checked="true" data-f="top">Sauna's top five&nbsp; <span>5</span></button>
+    <button type="button" role="radio" aria-checked="false" data-f="all">Everything that passed&nbsp; <span>13</span></button>
+  </div></div>
+  <div class="boardwrap">
+    <div class="board" id="board"><button type="button" class="ddt fit-strong" data-acc="0002130106-26-000003" data-fit="strong" data-top="1"><span class="badge b-strong">STRONG</span><b>Undeniable Health AI</b><span class="loc">White Plains, NY · inc. 2026</span><span class="amt"><em>$750K</em> sold of $2M</span><span class="does">AI agents that work healthcare billing claims end to end</span></button><button type="button" class="ddt fit-strong" data-acc="0002168713-26-000001" data-fit="strong" data-top="1"><span class="badge b-strong">STRONG</span><b>Hedgerow AI</b><span class="loc">Cambridge, MA · inc. 2026</span><span class="amt"><em>$1.69M</em> sold of $2.2M</span><span class="does">Governance and security software for enterprise AI agents</span></button><button type="button" class="ddt fit-maybe" data-acc="0001973111-26-000004" data-fit="maybe" data-top="1"><span class="badge b-maybe">MAYBE</span><b>Freckle.io</b><span class="loc">San Francisco, CA · inc. 2023</span><span class="amt"><em>$2.47M</em> sold of $6.07M</span><span class="does">Data-enrichment command line tool for coding agents</span></button><button type="button" class="ddt fit-maybe" data-acc="0002169048-26-000002" data-fit="maybe" data-top="1"><span class="badge b-maybe">MAYBE</span><b>SemGrav</b><span class="loc">Austin, TX · inc. 2026</span><span class="amt"><em>$300K</em> sold of $1.5M</span><span class="does">Fixed-size memory to replace the KV cache in LLM inference</span></button><button type="button" class="ddt fit-maybe" data-acc="0002168462-26-000001" data-fit="maybe" data-top="1"><span class="badge b-maybe">MAYBE</span><b>Kivanti</b><span class="loc">Los Altos, CA · inc. 2026</span><span class="amt"><em>$1.5M</em> sold of $1.5M</span><span class="does">Compute-efficient video AI models, in stealth</span></button><button type="button" class="ddt fit-maybe" data-acc="0002111060-26-000003" data-fit="maybe" data-top="0"><span class="badge b-maybe">MAYBE</span><b>Alchedata AI</b><span class="loc">Sunnyvale, CA · inc. 2024</span><span class="amt"><em>$5M</em> sold of $5M</span><span class="does">Data infrastructure for physical AI</span></button><button type="button" class="ddt fit-maybe" data-acc="0002168650-26-000001" data-fit="maybe" data-top="0"><span class="badge b-maybe">MAYBE</span><b>ThoughtLead Technologies</b><span class="loc">Newcastle, WA · inc. 2026</span><span class="amt"><em>$525K</em> sold of $1M</span><span class="does">Event-intelligence software</span></button><button type="button" class="ddt fit-maybe" data-acc="0002166837-26-000001" data-fit="maybe" data-top="0"><span class="badge b-maybe">MAYBE</span><b>Friend Analytico</b><span class="loc">New York, NY · inc. 2026</span><span class="amt"><em>$25K</em> sold of $1M</span><span class="does">Insurance data for small businesses</span></button><button type="button" class="ddt fit-unknown" data-acc="0002167668-26-000001" data-fit="unknown" data-top="0"><span class="badge b-unknown">CAN'T TELL</span><b>Sierra Madre Systems</b><span class="loc">Los Angeles, CA · inc. 2026</span><span class="amt"><em>$595K</em> sold, no round size set</span><span class="does">Nothing found on what it does</span></button><button type="button" class="ddt fit-pass" data-acc="0002168752-26-000001" data-fit="pass" data-top="0"><span class="badge b-pass">PASS</span><b>Atlas Fusion</b><span class="loc">Seattle, WA · inc. 2025</span><span class="amt"><em>$6.91M</em> sold of $6.91M</span><span class="does">Fusion energy</span></button><button type="button" class="ddt fit-pass" data-acc="0002168064-26-000002" data-fit="pass" data-top="0"><span class="badge b-pass">PASS</span><b>Budner Performance Group</b><span class="loc">Austin, TX · inc. 2025</span><span class="amt"><em>$3M</em> sold of $3M</span><span class="does">Consulting</span></button><button type="button" class="ddt fit-pass" data-acc="0002167774-26-000001" data-fit="pass" data-top="0"><span class="badge b-pass">PASS</span><b>Soulix</b><span class="loc">Santa Clara, CA · inc. 2025</span><span class="amt"><em>$1.4M</em> sold of $1.4M</span><span class="does">Consumer wellness</span></button><button type="button" class="ddt fit-pass" data-acc="0002168951-26-000001" data-fit="pass" data-top="0"><span class="badge b-pass">PASS</span><b>Khora Audio</b><span class="loc">San Francisco, CA · inc. 2025</span><span class="amt"><em>$120K</em> sold, no round size set</span><span class="does">Audio plugins</span></button></div>
+    <div class="ddp" id="panel" aria-live="polite"></div>
+  </div>
+  <div class="legend"><span><i class="pass"></i>Strong</span><span><i class="fail"></i>Maybe</span><span><i class="crit"></i>Pass</span><span>Each tile is one filing. Select one to read Sauna's reasoning and open it on EDGAR.</span></div>
+</section>
+
+<div class="layout">
+<div class="content">
+  <h2 id="why">Why a deal desk</h2>
+  <p class="point">About 250 Form D notices land on EDGAR every business day. A new one is often the first public sign that a startup raised money, and most are noise for any one fund: amendments, pooled funds, real estate, the wrong city. <b>The server applies the fund's hard rules in code, so the model only reads the few that pass</b> and spends its judgment on fit, not on filtering a thousand rows.</p>
+
+  <h2 id="funnel">Where the 1,280 filings went</h2>
+  <p class="note">Each rule removes filings in the order the code checks it. Bars are to scale.</p>
+  <svg class="funnel" viewBox="0 0 760 328" role="img" aria-label="Where the 1,280 filings went"><text class="fl" x="286" y="26" text-anchor="end">Form D notices filed</text><rect class="fb" x="300" y="10" width="380.0" height="24" rx="4"/><text class="fn" x="688.0" y="27">1,280</text><text class="fl" x="286" y="66" text-anchor="end">First notices, not amendments</text><rect class="fb" x="300" y="50" width="232.2" height="24" rx="4"/><text class="fn" x="540.2" y="67">782</text><text class="fc" x="758" y="67" text-anchor="end">498 cut</text><text class="fl" x="286" y="106" text-anchor="end">Operating companies, not pooled funds</text><rect class="fb" x="300" y="90" width="88.5" height="24" rx="4"/><text class="fn" x="396.5" y="107">298</text><text class="fc" x="758" y="107" text-anchor="end">484 cut</text><text class="fl" x="286" y="146" text-anchor="end">In CA, NY, WA, MA or TX</text><rect class="fb" x="300" y="130" width="41.3" height="24" rx="4"/><text class="fn" x="349.3" y="147">139</text><text class="fc" x="758" y="147" text-anchor="end">159 cut</text><text class="fl" x="286" y="186" text-anchor="end">In the fund&#x27;s industries</text><rect class="fb" x="300" y="170" width="13.4" height="24" rx="4"/><text class="fn" x="321.4" y="187">45</text><text class="fc" x="758" y="187" text-anchor="end">94 cut</text><text class="fl" x="286" y="226" text-anchor="end">Raising $1M to $8M</text><rect class="fb" x="300" y="210" width="5.9" height="24" rx="4"/><text class="fn" x="313.9" y="227">20</text><text class="fc" x="758" y="227" text-anchor="end">25 cut</text><text class="fl" x="286" y="266" text-anchor="end">Incorporated in the last 3 years</text><rect class="fb pass" x="300" y="250" width="3.9" height="24" rx="4"/><text class="fn" x="311.9" y="267">13</text><text class="fc" x="758" y="267" text-anchor="end">7 cut</text><text class="fl" x="286" y="306" text-anchor="end">Sauna calls a strong fit</text><rect class="fb last" x="300" y="290" width="2.0" height="24" rx="4"/><text class="fn" x="310.0" y="307">2</text></svg>
+
+  <h2 id="try">Try the server</h2>
+  <div class="live">
+    <div class="ctl">
+      <div class="seg" role="radiogroup" aria-label="Window">
+        <button type="button" role="radio" aria-checked="true" data-days="1">Latest day</button>
+        <button type="button" role="radio" aria-checked="false" data-days="5">Last 5 days</button>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Rules">
+        <button type="button" role="radio" aria-checked="true" data-rules="fund">Example fund rules</button>
+        <button type="button" role="radio" aria-checked="false" data-rules="none">Every first notice</button>
+      </div>
+      <button type="button" class="run" id="run">Run the screen</button>
+    </div>
+    <div id="live-out"><p class="lsum">This calls the live server's <code>search_raises</code> tool from your browser. Nothing is stored.</p></div>
+    <div class="endpoint">Connect it to any MCP client, no key needed: <code id="ep">https://form-d-deal-desk.pg2342.workers.dev/mcp</code><button type="button" class="copy" id="copy">Copy</button></div>
+  </div>
+
+  <h2 id="sauna">Set up inside Sauna</h2>
+  <p class="note">Sauna is an AI teammate that works in iMessage, Slack, email and its own app. The desk went in the way a forward deployed engineer would set it up for a fund, using only Sauna's own features.</p>
+  <div class="pieces">
+    <div><h3>Connection</h3><p>The server added as a custom MCP connection, with four read-only tools: search_raises, get_filing, industry_breakdown, desk_status.</p></div>
+    <div><h3>Skill</h3><p>form-d-deal-screen holds the fund's thesis and how to write a brief: up to five companies, a fit call with a reason, never contact a founder.</p></div>
+    <div><h3>Morning routine</h3><p>Weekdays at 7:30 AM Pacific it screens the latest published day. On Fridays it adds a weekly note with counts and the busiest industries.</p></div>
+    <div><h3>Deal board app</h3><p>A board built in Sauna from the same connection: New, Looking, Meeting set and Passed, with a reason asked for every pass.</p></div>
+  </div>
+
+  <h2 id="split">Code decides, the model judges</h2>
+  <div class="split">
+    <div><h3>In code, every time</h3><ul><li>State, industry, round size and age of the company</li><li>Amendments and pooled funds removed</li><li>Every number read straight from the filing</li><li>Counts of why each filing was cut</li></ul></div>
+    <div><h3>By Sauna, on what passes</h3><ul><li>What the company does, from the web</li><li>Strong, maybe or pass, with a reason</li><li>What it could not verify, said out loud</li><li>Nothing sent to anyone outside the fund</li></ul></div>
+  </div>
+  <p class="note">Every dollar figure, investor count and year in Sauna's review of this week was checked against the server's own output: all match.</p>
+
+  <h2 id="week">The week's first notices, by industry</h2>
+  <p class="note">298 first notices from operating companies, Dec 7 to 11, from industry_breakdown. Top six industries:</p>
+  <div class="ibars"><div class="ib"><span>Other Technology</span><i style="width:100.0%"></i><b>84</b></div><div class="ib"><span>Other</span><i style="width:77.4%"></i><b>65</b></div><div class="ib"><span>Residential</span><i style="width:31.0%"></i><b>26</b></div><div class="ib"><span>Commercial</span><i style="width:29.8%"></i><b>25</b></div><div class="ib"><span>Investing</span><i style="width:17.9%"></i><b>15</b></div><div class="ib"><span>Other Real Estate</span><i style="width:15.5%"></i><b>13</b></div></div>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#verdict-h">The week's board</a><a href="#why">Why a deal desk</a><a href="#funnel">Where the filings went</a><a href="#try">Try the server</a><a href="#sauna">Set up inside Sauna</a><a href="#split">Code and model</a></nav>
+  <div><h3>Data</h3><p>Filings are real and public, from SEC EDGAR (Form D, daily indexes, Dec 7 to 11, 2026). The fund, "Northline Seed", and its rules are invented for the example. Fit calls and what each company does come from Sauna's recorded review, which used web search; they are opinions, not checked facts.</p></div>
+  <div><h3>Run it yourself</h3><p>Cloudflare Workers and D1, TypeScript. Tests use fixture filings.</p><pre>npm ci
+npm test
+npx wrangler deploy</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/form-d-deal-desk">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const DATA={"0002130106-26-000003": {"name": "Undeniable Health AI", "fit": "STRONG", "does": "AI agents that work healthcare billing claims end to end", "why": "Vertical AI in the thesis zone; six investors already in.", "loc": "White Plains, NY", "inc": "2026", "industry": "Other Technology", "offer": "$2M", "sold": "$750K", "investors": 6, "first_sale": "2026-11-11", "filed": "2026-12-10", "execs": 2, "securities": "equity", "edgar": "https://www.sec.gov/Archives/edgar/data/2130106/000213010626000003/0002130106-26-000003-index.htm"}, "0002168713-26-000001": {"name": "Hedgerow AI", "fit": "STRONG", "does": "Governance and security software for enterprise AI agents", "why": "Strong on product; only two investors so far and founders not yet verified.", "loc": "Cambridge, MA", "inc": "2026", "industry": "Other Technology", "offer": "$2.2M", "sold": "$1.69M", "investors": 2, "first_sale": "2026-12-01", "filed": "2026-12-09", "execs": 2, "securities": "other", "edgar": "https://www.sec.gov/Archives/edgar/data/2168713/000216871326000001/0002168713-26-000001-index.htm"}, "0001973111-26-000004": {"name": "Freckle.io", "fit": "MAYBE", "does": "Data-enrichment command line tool for coding agents", "why": "Second-time founder, but a 2024 report shows an earlier $2.9M pre-seed, so this may not be a first institutional round.", "loc": "San Francisco, CA", "inc": "2023", "industry": "Other Technology", "offer": "$6.07M", "sold": "$2.47M", "investors": 7, "first_sale": "2026-11-23", "filed": "2026-12-08", "execs": 1, "securities": "option", "edgar": "https://www.sec.gov/Archives/edgar/data/1973111/000197311126000004/0001973111-26-000004-index.htm"}, "0002169048-26-000002": {"name": "SemGrav", "fit": "MAYBE", "does": "Fixed-size memory to replace the KV cache in LLM inference", "why": "Early and technical, one investor; technical claims not checked.", "loc": "Austin, TX", "inc": "2026", "industry": "Other Technology", "offer": "$1.5M", "sold": "$300K", "investors": 1, "first_sale": "2026-11-25", "filed": "2026-12-08", "execs": 4, "securities": "option, other", "edgar": "https://www.sec.gov/Archives/edgar/data/2169048/000216904826000002/0002169048-26-000002-index.htm"}, "0002168462-26-000001": {"name": "Kivanti", "fit": "MAYBE", "does": "Compute-efficient video AI models, in stealth", "why": "A model company rather than a vertical application, and the round is already fully sold.", "loc": "Los Altos, CA", "inc": "2026", "industry": "Computers", "offer": "$1.5M", "sold": "$1.5M", "investors": 3, "first_sale": "2026-11-15", "filed": "2026-12-07", "execs": 2, "securities": "option, security_on_exercise, other", "edgar": "https://www.sec.gov/Archives/edgar/data/2168462/000216846226000001/0002168462-26-000001-index.htm"}, "0002111060-26-000003": {"name": "Alchedata AI", "fit": "MAYBE", "does": "Data infrastructure for physical AI", "why": "$5M already sold to one investor.", "loc": "Sunnyvale, CA", "inc": "2024", "industry": "Other Technology", "offer": "$5M", "sold": "$5M", "investors": 1, "first_sale": "2026-11-24", "filed": "2026-12-07", "execs": 2, "securities": "other", "edgar": "https://www.sec.gov/Archives/edgar/data/2111060/000211106026000003/0002111060-26-000003-index.htm"}, "0002168650-26-000001": {"name": "ThoughtLead Technologies", "fit": "MAYBE", "does": "Event-intelligence software", "why": "Prototype stage.", "loc": "Newcastle, WA", "inc": "2026", "industry": "Other Technology", "offer": "$1M", "sold": "$525K", "investors": 4, "first_sale": "2026-11-23", "filed": "2026-12-08", "execs": 3, "securities": "option, security_on_exercise, other", "edgar": "https://www.sec.gov/Archives/edgar/data/2168650/000216865026000001/0002168650-26-000001-index.htm"}, "0002166837-26-000001": {"name": "Friend Analytico", "fit": "MAYBE", "does": "Insurance data for small businesses", "why": "Only $25K sold so far.", "loc": "New York, NY", "inc": "2026", "industry": "Other Technology", "offer": "$1M", "sold": "$25K", "investors": 1, "first_sale": "2026-12-09", "filed": "2026-12-10", "execs": 3, "securities": "other", "edgar": "https://www.sec.gov/Archives/edgar/data/2166837/000216683726000001/0002166837-26-000001-index.htm"}, "0002167668-26-000001": {"name": "Sierra Madre Systems", "fit": "CAN'T TELL", "does": "Nothing found on what it does", "why": "Stays a maybe until someone can tell what it builds.", "loc": "Los Angeles, CA", "inc": "2026", "industry": "Other Technology", "offer": "a round with no size set", "sold": "$595K", "investors": 12, "first_sale": "2026-10-23", "filed": "2026-12-07", "execs": 1, "securities": "other", "edgar": "https://www.sec.gov/Archives/edgar/data/2167668/000216766826000001/0002167668-26-000001-index.htm"}, "0002168752-26-000001": {"name": "Atlas Fusion", "fit": "PASS", "does": "Fusion energy", "why": "", "loc": "Seattle, WA", "inc": "2025", "industry": "Other Technology", "offer": "$6.91M", "sold": "$6.91M", "investors": 31, "first_sale": "2026-11-20", "filed": "2026-12-07", "execs": 1, "securities": "equity", "edgar": "https://www.sec.gov/Archives/edgar/data/2168752/000216875226000001/0002168752-26-000001-index.htm"}, "0002168064-26-000002": {"name": "Budner Performance Group", "fit": "PASS", "does": "Consulting", "why": "", "loc": "Austin, TX", "inc": "2025", "industry": "Business Services", "offer": "$3M", "sold": "$3M", "investors": 3, "first_sale": "2026-11-24", "filed": "2026-12-08", "execs": 2, "securities": "equity, debt, option, security_on_exercise", "edgar": "https://www.sec.gov/Archives/edgar/data/2168064/000216806426000002/0002168064-26-000002-index.htm"}, "0002167774-26-000001": {"name": "Soulix", "fit": "PASS", "does": "Consumer wellness", "why": "", "loc": "Santa Clara, CA", "inc": "2025", "industry": "Other Technology", "offer": "$1.4M", "sold": "$1.4M", "investors": 9, "first_sale": "2025-05-10", "filed": "2026-12-11", "execs": 1, "securities": "option", "edgar": "https://www.sec.gov/Archives/edgar/data/2167774/000216777426000001/0002167774-26-000001-index.htm"}, "0002168951-26-000001": {"name": "Khora Audio", "fit": "PASS", "does": "Audio plugins", "why": "", "loc": "San Francisco, CA", "inc": "2025", "industry": "Other Technology", "offer": "a round with no size set", "sold": "$120K", "investors": 4, "first_sale": "2026-11-13", "filed": "2026-12-09", "execs": 3, "securities": "other", "edgar": "https://www.sec.gov/Archives/edgar/data/2168951/000216895126000001/0002168951-26-000001-index.htm"}};
+const EP="https://form-d-deal-desk.pg2342.workers.dev/mcp";
+const RULES={"states": ["CA", "NY", "WA", "MA", "TX"], "industry_groups": ["Other Technology", "Computers", "Telecommunications", "Business Services"], "min_offering": 1000000, "max_offering": 8000000, "incorporated_within_years": 3};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const panel=document.getElementById('panel');
+const tiles=[...document.querySelectorAll('.ddt')];
+function show(acc){
+ const d=DATA[acc];if(!d)return;
+ tiles.forEach(t=>t.setAttribute('aria-current',String(t.dataset.acc===acc)));
+ panel.innerHTML=`<span class="badge b-${tiles.find(t=>t.dataset.acc===acc).dataset.fit}">${esc(d.fit)}</span><h3>${esc(d.name)}</h3><p>${esc(d.does)}.${d.why?' '+esc(d.why):''}</p>
+ <dl><dt>Where</dt><dd>${esc(d.loc)}</dd><dt>Industry</dt><dd>${esc(d.industry)}</dd><dt>Round</dt><dd>${esc(d.sold)} sold of ${esc(d.offer)}</dd><dt>Investors</dt><dd>${d.investors} so far</dd><dt>Incorporated</dt><dd>${esc(d.inc)}</dd><dt>First sale</dt><dd>${esc(d.first_sale)}</dd><dt>Filed</dt><dd>${esc(d.filed)}</dd><dt>People named</dt><dd>${d.execs}</dd></dl>
+ <a class="pill" href="${esc(d.edgar)}" target="_blank" rel="noopener">Open the filing on EDGAR</a>`;
+}
+tiles.forEach(t=>t.addEventListener('click',()=>show(t.dataset.acc)));
+function filter(f){tiles.forEach(t=>t.hidden=f==='top'&&t.dataset.top!=='1');}
+function wire(group,fn){const bs=[...group.querySelectorAll('button')];bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-checked',String(x===b)));fn&&fn(b);}));}
+const segs=document.querySelectorAll('.seg');
+wire(segs[0],b=>filter(b.dataset.f));wire(segs[1]);wire(segs[2]);
+filter('top');show(tiles[0].dataset.acc);
+const out=document.getElementById('live-out'),run=document.getElementById('run');
+const money=n=>n==null?'no set size':n>=1e6?'$'+(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':n>=1e3?'$'+Math.round(n/1e3).toLocaleString()+'K':'$'+n;
+async function call(name,args){
+ const r=await fetch(EP,{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})});
+ const j=await r.json();if(j.error)throw new Error(j.error.message);return JSON.parse(j.result.content[0].text);
+}
+run.addEventListener('click',async()=>{
+ const days=+document.querySelector('[data-days][aria-checked=true]').dataset.days;
+ const fund=document.querySelector('[data-rules][aria-checked=true]').dataset.rules==='fund';
+ const args=Object.assign({days,limit:fund?50:30},fund?RULES:{});
+ run.disabled=true;run.textContent='Running';
+ try{
+  const s=await call('search_raises',args);
+  const rows=(s.results||[]).map(r=>`<tr><td><b>${esc(r.company)}</b><div class="ch">${esc(r.city||'')}, ${esc(r.state||'')} · ${esc(r.industry||'')}</div></td><td class="n">${money(r.sold_usd)} of ${money(r.offering_usd)}</td><td class="n">${esc(r.incorporated||'')}</td><td class="n">${esc(r.filed)}</td></tr>`).join('');
+  const top=(s.cut_reasons||[]).slice(0,3).map(c=>`${c.count.toLocaleString()} ${esc(c.reason.replace(/"\.\.\."/,'').replace(/\$ /g,''))}`).join('; ');
+  out.innerHTML=`<p class="lsum"><b>${s.scanned.toLocaleString()}</b> filings from ${esc(s.window.since)} to ${esc(s.window.until)}; <b>${s.passed}</b> passed${s.passed>(s.results||[]).length?`, first ${s.results.length} shown`:''}.${top?' Most cut: '+top+'.':''}</p>`+(rows?`<div class="scroll"><table class="t"><thead><tr><th>Company</th><th>Sold of round</th><th>Inc.</th><th>Filed</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p>No filing passed these rules in this window.</p>');
+ }catch(e){out.innerHTML='<p class="lsum">The server did not answer ('+esc(e.message)+'). The recorded week above is unchanged.</p>';}
+ run.disabled=false;run.textContent='Run the screen';
+});
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(EP);e.target.textContent='Copied';}catch(_){e.target.textContent='Select and copy';}});
+</script><!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/form-d-deal-desk">github.com/pg2342-hub/form-d-deal-desk</a></footer><!-- /demo-chrome -->
+</body></html>

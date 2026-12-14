@@ -1,0 +1,81 @@
+{
+  "_note": "Fit labels and one-line notes from Sauna's recorded weekly review (results/sauna-weekly-review-2026-12-07_to_12-11.md). What each company does comes from Sauna's web lookups, not from the filing.",
+  "0002130106-26-000003": {
+    "fit": "strong",
+    "rank": 1,
+    "does": "AI agents that work healthcare billing claims end to end",
+    "why": "Vertical AI in the thesis zone; six investors already in."
+  },
+  "0002168713-26-000001": {
+    "fit": "strong",
+    "rank": 2,
+    "does": "Governance and security software for enterprise AI agents",
+    "why": "Strong on product; only two investors so far and founders not yet verified."
+  },
+  "0001973111-26-000004": {
+    "fit": "maybe",
+    "rank": 3,
+    "does": "Data-enrichment command line tool for coding agents",
+    "why": "Second-time founder, but a 2024 report shows an earlier $2.9M pre-seed, so this may not be a first institutional round."
+  },
+  "0002169048-26-000002": {
+    "fit": "maybe",
+    "rank": 4,
+    "does": "Fixed-size memory to replace the KV cache in LLM inference",
+    "why": "Early and technical, one investor; technical claims not checked."
+  },
+  "0002168462-26-000001": {
+    "fit": "maybe",
+    "rank": 5,
+    "does": "Compute-efficient video AI models, in stealth",
+    "why": "A model company rather than a vertical application, and the round is already fully sold."
+  },
+  "0002111060-26-000003": {
+    "fit": "maybe",
+    "rank": 6,
+    "does": "Data infrastructure for physical AI",
+    "why": "$5M already sold to one investor."
+  },
+  "0002168650-26-000001": {
+    "fit": "maybe",
+    "rank": 7,
+    "does": "Event-intelligence software",
+    "why": "Prototype stage."
+  },
+  "0002166837-26-000001": {
+    "fit": "maybe",
+    "rank": 8,
+    "does": "Insurance data for small businesses",
+    "why": "Only $25K sold so far."
+  },
+  "0002167668-26-000001": {
+    "fit": "unknown",
+    "rank": 9,
+    "does": "Nothing found on what it does",
+    "why": "Stays a maybe until someone can tell what it builds."
+  },
+  "0002168752-26-000001": {
+    "fit": "pass",
+    "rank": 10,
+    "does": "Fusion energy",
+    "why": ""
+  },
+  "0002168064-26-000002": {
+    "fit": "pass",
+    "rank": 11,
+    "does": "Consulting",
+    "why": ""
+  },
+  "0002167774-26-000001": {
+    "fit": "pass",
+    "rank": 12,
+    "does": "Consumer wellness",
+    "why": ""
+  },
+  "0002168951-26-000001": {
+    "fit": "pass",
+    "rank": 13,
+    "does": "Audio plugins",
+    "why": ""
+  }
+}
