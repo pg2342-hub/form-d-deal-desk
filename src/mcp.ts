@@ -75,7 +75,7 @@ export const TOOLS = [
 type Json = Record<string, unknown>;
 
 async function loadedDays(env: Env): Promise<string[]> {
-  const r = await env.DB.prepare("SELECT day FROM days ORDER BY day DESC").all<{ day: string }>();
+  const r = await env.DB.prepare("SELECT day FROM days WHERE form_d_rows >= 0 ORDER BY day DESC").all<{ day: string }>();
   return (r.results ?? []).map((x) => x.day);
 }
 
@@ -119,7 +119,7 @@ export function toScreen(a: Json, w: { since: string; until: string }): Screen {
 
 async function callTool(env: Env, name: string, a: Json): Promise<Json> {
   if (name === "desk_status") {
-    const days = await env.DB.prepare("SELECT day, form_d_rows FROM days ORDER BY day DESC").all<{ day: string; form_d_rows: number }>();
+    const days = await env.DB.prepare("SELECT day, form_d_rows FROM days WHERE form_d_rows >= 0 ORDER BY day DESC").all<{ day: string; form_d_rows: number }>();
     const counts = await env.DB.prepare("SELECT status, COUNT(*) AS n FROM filings GROUP BY status").all<{ status: string; n: number }>();
     return {
       latest_day: days.results?.[0]?.day ?? null,

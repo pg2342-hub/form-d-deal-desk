@@ -64,7 +64,17 @@ describe("EDGAR index", () => {
     expect(rows[0].filedDate).toBe("2026-12-09");
   });
 
+  it("reads the company.idx layout (company name first)", () => {
+    const rows = parseDailyIndex(fx("company.20261211.idx"), "company");
+    expect(rows.map((r) => [r.company, r.form, r.cik, r.accession])).toEqual([
+      ["Example Ledger Labs, Inc.", "D", "9999001", "0009999001-26-000004"],
+      ["EXAMPLE  DOUBLE  SPACE  CO", "D/A", "9999003", "0009999003-26-000005"],
+      ["EXAMPLE FORM D/A LIKE NAME LLC", "D", "9999004", "0009999004-26-000001"],
+    ]);
+  });
+
   it("builds EDGAR URLs", () => {
+    expect(dailyIndexUrl("2026-12-11", "company")).toBe("https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/company.20261211.idx");
     expect(dailyIndexUrl("2026-12-09")).toBe("https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261209.idx");
     expect(dailyIndexUrl("2027-01-04")).toContain("/2027/QTR1/form.20270104.idx");
     expect(primaryDocUrl("9999001", "0009999001-26-000001")).toBe(

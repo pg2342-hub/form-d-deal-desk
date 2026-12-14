@@ -10,27 +10,39 @@ export interface IndexRow {
   accession: string; // 0001234567-26-000123
 }
 
-const ROW = /^(D|D\/A)\s+(.+?)\s+(\d{1,10})\s+(\d{8}|\d{4}-\d{2}-\d{2})\s+(edgar\/data\/\S+)\s*$/;
+// form.YYYYMMDD.idx: Form Type, Company Name, CIK, Date Filed, File Name.
+const FORM_ROW = /^(D|D\/A)\s+(.+?)\s+(\d{1,10})\s+(\d{8}|\d{4}-\d{2}-\d{2})\s+(edgar\/data\/\S+)\s*$/;
+// company.YYYYMMDD.idx: Company Name, Form Type, CIK, Date Filed, File Name (SEC stopped
+// publishing form.idx for some days in Dec 2026; company.idx carries the same rows).
+const COMPANY_ROW = /^(.*\S)\s+(D|D\/A)\s+(\d{1,10})\s+(\d{8}|\d{4}-\d{2}-\d{2})\s+(edgar\/data\/\S+)\s*$/;
 
 const isoDate = (d: string) => (d.length === 8 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}` : d);
 
-/** Parse an EDGAR daily form.YYYYMMDD.idx file, keeping Form D and D/A rows. */
-export function parseDailyIndex(idx: string): IndexRow[] {
+/** Parse an EDGAR daily index (form.idx or company.idx layout), keeping Form D and D/A rows. */
+export function parseDailyIndex(idx: string, layout: "form" | "company" = "form"): IndexRow[] {
   const out: IndexRow[] = [];
   for (const line of idx.split(/\r?\n/)) {
-    const m = line.match(ROW);
-    if (!m) continue;
-    const acc = m[5].match(/(\d{10}-\d{2}-\d{6})/);
+    let form: string, company: string, cik: string, date: string, file: string;
+    if (layout === "form") {
+      const m = line.match(FORM_ROW);
+      if (!m) continue;
+      [, form, company, cik, date, file] = m;
+    } else {
+      const m = line.match(COMPANY_ROW);
+      if (!m) continue;
+      [, company, form, cik, date, file] = m;
+    }
+    const acc = file.match(/(\d{10}-\d{2}-\d{6})/);
     if (!acc) continue;
-    out.push({ form: m[1] as "D" | "D/A", company: m[2].trim(), cik: String(Number(m[3])), filedDate: isoDate(m[4]), accession: acc[1] });
+    out.push({ form: form as "D" | "D/A", company: company.trim(), cik: String(Number(cik)), filedDate: isoDate(date), accession: acc[1] });
   }
   return out;
 }
 
-export function dailyIndexUrl(day: string): string {
+export function dailyIndexUrl(day: string, layout: "form" | "company" = "form"): string {
   const [y, mo, d] = day.split("-");
   const q = Math.floor((Number(mo) - 1) / 3) + 1;
-  return `https://www.sec.gov/Archives/edgar/daily-index/${y}/QTR${q}/form.${y}${mo}${d}.idx`;
+  return `https://www.sec.gov/Archives/edgar/daily-index/${y}/QTR${q}/${layout}.${y}${mo}${d}.idx`;
 }
 
 export function primaryDocUrl(cik: string, accession: string): string {

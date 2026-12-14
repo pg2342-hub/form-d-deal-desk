@@ -1,7 +1,7 @@
 // Cron ingest: read recent daily indexes, then parse queued filings a batch at a time.
 // Batches stay under the Workers subrequest limit; EDGAR is called at most ~8 times a second.
 
-import { dailyIndexUrl, parseDailyIndex, primaryDocUrl, recentBusinessDays, secFetch } from "./edgar";
+import { dailyIndexUrl, parseDailyIndex, primaryDocUrl, recentBusinessDays, secFetch, type IndexRow } from "./edgar";
 import { parseFormD } from "./formd";
 import type { Env } from "./env";
 
@@ -13,6 +13,7 @@ export interface IngestReport {
   parsed: number;
   failed: number;
   queuedLeft: number;
+  errors: string[];
 }
 
 export async function ingest(env: Env, now = new Date()): Promise<IngestReport> {
@@ -20,21 +21,38 @@ export async function ingest(env: Env, now = new Date()): Promise<IngestReport> 
   if (!ua) throw new Error("SEC_USER_AGENT secret is not set");
   const backfill = Number(env.BACKFILL_DAYS ?? "14");
   const batch = Number(env.PARSE_BATCH ?? "40");
-  const report: IngestReport = { daysRead: [], daysMissing: [], parsed: 0, failed: 0, queuedLeft: 0 };
+  const report: IngestReport = { daysRead: [], daysMissing: [], parsed: 0, failed: 0, queuedLeft: 0, errors: [] };
 
-  // 1. At most two unread days per run, newest first.
-  const done = new Set(((await env.DB.prepare("SELECT day FROM days").all<{ day: string }>()).results ?? []).map((r) => r.day));
-  const todo = recentBusinessDays(now, backfill).filter((d) => !done.has(d)).slice(0, 2);
+  // 1. At most two unread days per run, newest first. A day with no index yet (today, a
+  //    holiday) is recorded as missing (form_d_rows = -1) and retried after six hours, so it
+  //    never blocks older days. SEC errors are reported, not thrown.
+  const known = ((await env.DB.prepare("SELECT day, form_d_rows, fetched_at FROM days").all<{ day: string; form_d_rows: number; fetched_at: string }>()).results ?? []);
+  const retryBefore = new Date(now.getTime() - 6 * 3600_000).toISOString();
+  const skip = new Set(known.filter((k) => k.form_d_rows >= 0 || k.fetched_at > retryBefore).map((k) => k.day));
+  const todo = recentBusinessDays(now, backfill).filter((d) => !skip.has(d)).slice(0, 2);
+  let calls = 0;
   for (const day of todo) {
-    const res = await secFetch(dailyIndexUrl(day), ua);
-    if (res.status === 404 || res.status === 403) {
-      report.daysMissing.push(day); // not published yet (today) or a market holiday
+    const ts = now.toISOString();
+    let rows: IndexRow[] | null = null;
+    for (const layout of ["form", "company"] as const) {
+      calls++;
+      const res = await secFetch(dailyIndexUrl(day, layout), ua);
+      if (res.ok) {
+        rows = parseDailyIndex(await res.text(), layout);
+        break;
+      }
       await res.body?.cancel();
+      if (res.status !== 403 && res.status !== 404) {
+        report.errors.push(`${layout}.idx ${day}: HTTP ${res.status}`);
+        break;
+      }
+      await sleep(150);
+    }
+    if (rows === null) {
+      if (!report.errors.some((e) => e.includes(day))) report.daysMissing.push(day);
+      await env.DB.prepare("INSERT OR REPLACE INTO days (day, form_d_rows, fetched_at) VALUES (?, -1, ?)").bind(day, ts).run();
       continue;
     }
-    if (!res.ok) throw new Error(`daily index ${day}: HTTP ${res.status}`);
-    const rows = parseDailyIndex(await res.text());
-    const ts = new Date().toISOString();
     const stmts = rows.map((r) =>
       env.DB.prepare(
         "INSERT OR IGNORE INTO filings (accession, cik, form, company, filed_date, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
@@ -52,12 +70,12 @@ export async function ingest(env: Env, now = new Date()): Promise<IngestReport> 
       await env.DB.prepare(
         "SELECT accession, cik, form, filed_date FROM filings WHERE status = 'queued' AND tries < 3 ORDER BY filed_date DESC LIMIT ?",
       )
-        .bind(Math.max(0, batch - report.daysRead.length - report.daysMissing.length))
+        .bind(Math.max(0, batch - calls))
         .all<{ accession: string; cik: string; form: string; filed_date: string }>()
     ).results ?? [];
 
   for (const q of queued) {
-    const ts = new Date().toISOString();
+    const ts = now.toISOString();
     try {
       const res = await secFetch(primaryDocUrl(q.cik, q.accession), ua);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);

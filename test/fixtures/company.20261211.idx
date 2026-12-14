@@ -1,0 +1,11 @@
+Description:           Daily Index of EDGAR Dissemination Feed by Company Name
+Last Data Received:    December 11, 2026
+Comments:              webmaster@sec.gov
+Anonymous FTP:         ftp://ftp.sec.gov/edgar/
+
+Company Name                                                  Form Type   CIK         Date Filed  File Name
+---------------------------------------------------------------------------------------------------------------------------------------------
+EXAMPLE D SERIES HOLDINGS                                     8-K         9999020     20261211    edgar/data/9999020/0009999020-26-000011.txt
+Example Ledger Labs, Inc.                                     D           9999001     20261211    edgar/data/9999001/0009999001-26-000004.txt
+EXAMPLE  DOUBLE  SPACE  CO                                    D/A         9999003     20261211    edgar/data/9999003/0009999003-26-000005.txt
+EXAMPLE FORM D/A LIKE NAME LLC                                D           9999004     20261211    edgar/data/9999004/0009999004-26-000001.txt

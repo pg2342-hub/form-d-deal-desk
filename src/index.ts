@@ -34,11 +34,15 @@ export default {
 
     if (url.pathname === "/admin/ingest" && req.method === "POST") {
       if (!env.ADMIN_TOKEN || req.headers.get("Authorization") !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: "unauthorized" }, 401);
-      return json(await ingest(env));
+      try {
+        return json(await ingest(env));
+      } catch (e) {
+        return json({ error: e instanceof Error ? e.message : String(e) }, 500);
+      }
     }
 
     if (url.pathname === "/health") {
-      const d = await env.DB.prepare("SELECT MAX(day) AS day FROM days").first<{ day: string | null }>();
+      const d = await env.DB.prepare("SELECT MAX(day) AS day FROM days WHERE form_d_rows >= 0").first<{ day: string | null }>();
       return json({ ok: true, latest_day: d?.day ?? null });
     }
 
