@@ -1,0 +1,19 @@
+name = "form-d-deal-desk"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[vars]
+BACKFILL_DAYS = "14"
+PARSE_BATCH = "40"
+PUBLIC_URL = "https://form-d-deal-desk.pg2342.workers.dev"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "form-d-deal-desk"
+database_id = "00000000-0000-0000-0000-000000000000" # replaced with the real id at first deploy
+
+[observability]
+enabled = true

@@ -1,0 +1,12 @@
+Description:           Daily Index of EDGAR Dissemination Feed by Form Type
+Last Data Received:    December 9, 2026
+Comments:              webmaster@sec.gov
+Anonymous FTP:         ftp://ftp.sec.gov/edgar/
+
+Form Type   Company Name                                                  CIK         Date Filed  File Name
+---------------------------------------------------------------------------------------------------------------------------------------------
+8-K         EXAMPLE INDUSTRIES CORP                                       9999010     20261209    edgar/data/9999010/0009999010-26-000044.txt
+D           Example Ledger Labs, Inc.                                     9999001     20261209    edgar/data/9999001/0009999001-26-000001.txt
+D/A         Example Growth Partners II, L.P.                              9999002     20261209    edgar/data/9999002/0009999002-26-000003.txt
+D           EXAMPLE  DOUBLE  SPACE  CO                                    0009999003  20261209    edgar/data/9999003/0009999003-26-000002.txt
+DEF 14A     EXAMPLE HOLDINGS                                              9999011     20261209    edgar/data/9999011/0009999011-26-000009.txt

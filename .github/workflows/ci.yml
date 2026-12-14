@@ -1,0 +1,58 @@
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      backfill_runs:
+        description: "Ingest runs to trigger after deploy (each parses up to 40 filings)"
+        default: "0"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  deploy:
+    needs: test
+    # Deploys from CI once the repo has Cloudflare secrets and the variable CI_DEPLOY=true; until then it deploys with wrangler from the owner's machine.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.CI_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    concurrency: { group: deploy, cancel-in-progress: false }
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: D1 database and schema
+        run: scripts/ci_d1.sh
+      - name: Admin token (derived, never stored)
+        run: |
+          t=$(printf '%s:admin' "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -c1-48); echo "::add-mask::$t"; echo "ADMIN_TOKEN=$t" >> "$GITHUB_ENV"
+      - name: Deploy with secrets
+        env: { SEC_USER_AGENT: "${{ secrets.SEC_USER_AGENT }}" }
+        run: |
+          node -e 'console.log(JSON.stringify({SEC_USER_AGENT: process.env.SEC_USER_AGENT, ADMIN_TOKEN: process.env.ADMIN_TOKEN}))' > .secrets.json
+          npx wrangler deploy --secrets-file .secrets.json
+          rm .secrets.json
+      - name: Smoke test the live MCP endpoint
+        run: |
+          sleep 5
+          curl -sf -X POST https://form-d-deal-desk.pg2342.workers.dev/mcp -H 'Content-Type: application/json' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const n=JSON.parse(s).result.tools.length;if(n!==4)process.exit(1);console.log("tools:",n)})'
+      - name: Backfill (manual runs only)
+        if: github.event_name == 'workflow_dispatch' && inputs.backfill_runs != '0'
+        run: |
+          for i in $(seq 1 ${{ inputs.backfill_runs }}); do
+            curl -sf -X POST https://form-d-deal-desk.pg2342.workers.dev/admin/ingest -H "Authorization: Bearer $ADMIN_TOKEN" | tr -d '\n' | cut -c1-300; echo
+            sleep 2
+          done

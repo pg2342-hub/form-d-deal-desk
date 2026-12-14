@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<!-- Test fixture: fictional issuer, laid out like a real EDGAR Form D primary_doc.xml -->
+<edgarSubmission>
+  <schemaVersion>X0708</schemaVersion>
+  <submissionType>D</submissionType>
+  <testOrLive>LIVE</testOrLive>
+  <primaryIssuer>
+    <cik>0009999001</cik>
+    <entityName>Example Ledger Labs, Inc.</entityName>
+    <issuerAddress>
+      <street1>100 Example St</street1>
+      <city>SAN FRANCISCO</city>
+      <stateOrCountry>CA</stateOrCountry>
+      <stateOrCountryDescription>CALIFORNIA</stateOrCountryDescription>
+      <zipCode>94107</zipCode>
+    </issuerAddress>
+    <issuerPhoneNumber>4155550100</issuerPhoneNumber>
+    <jurisdictionOfInc>DELAWARE</jurisdictionOfInc>
+    <issuerPreviousNameList><value>None</value></issuerPreviousNameList>
+    <edgarPreviousNameList><value>None</value></edgarPreviousNameList>
+    <entityType>Corporation</entityType>
+    <yearOfInc>
+      <withinFiveYears>true</withinFiveYears>
+      <value>2024</value>
+    </yearOfInc>
+  </primaryIssuer>
+  <relatedPersonsList>
+    <relatedPersonInfo>
+      <relatedPersonName><firstName>Ada</firstName><lastName>Example</lastName></relatedPersonName>
+      <relatedPersonAddress><street1>100 Example St</street1><city>San Francisco</city><stateOrCountry>CA</stateOrCountry><stateOrCountryDescription>CALIFORNIA</stateOrCountryDescription><zipCode>94107</zipCode></relatedPersonAddress>
+      <relatedPersonRelationshipList><relationship>Executive Officer</relationship><relationship>Director</relationship></relatedPersonRelationshipList>
+      <relationshipClarification></relationshipClarification>
+    </relatedPersonInfo>
+    <relatedPersonInfo>
+      <relatedPersonName><firstName>Ben</firstName><middleName>Q</middleName><lastName>Sample</lastName></relatedPersonName>
+      <relatedPersonAddress><street1>1 Fund Way</street1><city>Menlo Park</city><stateOrCountry>CA</stateOrCountry><stateOrCountryDescription>CALIFORNIA</stateOrCountryDescription><zipCode>94025</zipCode></relatedPersonAddress>
+      <relatedPersonRelationshipList><relationship>Director</relationship></relatedPersonRelationshipList>
+      <relationshipClarification></relationshipClarification>
+    </relatedPersonInfo>
+  </relatedPersonsList>
+  <offeringData>
+    <industryGroup><industryGroupType>Other Technology</industryGroupType></industryGroup>
+    <issuerSize><revenueRange>Decline to Disclose</revenueRange></issuerSize>
+    <federalExemptionsExclusions><item>06b</item></federalExemptionsExclusions>
+    <typeOfFiling>
+      <newOrAmendment><isAmendment>false</isAmendment></newOrAmendment>
+      <dateOfFirstSale><value>2026-11-20</value></dateOfFirstSale>
+    </typeOfFiling>
+    <durationOfOffering><moreThanOneYear>false</moreThanOneYear></durationOfOffering>
+    <typesOfSecuritiesOffered><isEquityType>true</isEquityType><isOptionToAcquireType>true</isOptionToAcquireType></typesOfSecuritiesOffered>
+    <businessCombinationTransaction><isBusinessCombinationTransaction>false</isBusinessCombinationTransaction></businessCombinationTransaction>
+    <minimumInvestmentAccepted>0</minimumInvestmentAccepted>
+    <salesCompensationList></salesCompensationList>
+    <offeringSalesAmounts>
+      <totalOfferingAmount>6000000</totalOfferingAmount>
+      <totalAmountSold>5250000</totalAmountSold>
+      <totalRemaining>750000</totalRemaining>
+    </offeringSalesAmounts>
+    <investors>
+      <hasNonAccreditedInvestors>false</hasNonAccreditedInvestors>
+      <totalNumberAlreadyInvested>9</totalNumberAlreadyInvested>
+    </investors>
+    <salesCommissionsFindersFees>
+      <salesCommissions><dollarAmount>0</dollarAmount></salesCommissions>
+      <findersFees><dollarAmount>0</dollarAmount></findersFees>
+    </salesCommissionsFindersFees>
+    <useOfProceeds><grossProceedsUsed><dollarAmount>0</dollarAmount></grossProceedsUsed></useOfProceeds>
+    <signatureBlock>
+      <authorizedRepresentative>false</authorizedRepresentative>
+      <signature>
+        <issuerName>Example Ledger Labs, Inc.</issuerName>
+        <signatureName>/s/ Ada Example</signatureName>
+        <nameOfSigner>Ada Example</nameOfSigner>
+        <signatureTitle>Chief Executive Officer</signatureTitle>
+        <signatureDate>2026-12-08</signatureDate>
+      </signature>
+    </signatureBlock>
+  </offeringData>
+</edgarSubmission>

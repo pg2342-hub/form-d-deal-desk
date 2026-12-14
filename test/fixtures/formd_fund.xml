@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<!-- Test fixture: fictional pooled fund amendment with an indefinite offering -->
+<edgarSubmission>
+  <submissionType>D/A</submissionType>
+  <primaryIssuer>
+    <cik>0009999002</cik>
+    <entityName>Example Growth Partners II, L.P.</entityName>
+    <issuerAddress><city>NEW YORK</city><stateOrCountry>NY</stateOrCountry></issuerAddress>
+    <entityType>Limited Partnership</entityType>
+    <yearOfInc><overFiveYears>true</overFiveYears></yearOfInc>
+  </primaryIssuer>
+  <relatedPersonsList>
+    <relatedPersonInfo>
+      <relatedPersonName><firstName>N/A</firstName><lastName>Example GP LLC</lastName></relatedPersonName>
+      <relatedPersonRelationshipList><relationship>Executive Officer</relationship></relatedPersonRelationshipList>
+    </relatedPersonInfo>
+  </relatedPersonsList>
+  <offeringData>
+    <industryGroup>
+      <industryGroupType>Pooled Investment Fund</industryGroupType>
+      <investmentFundInfo><investmentFundType>Private Equity Fund</investmentFundType><is40Act>false</is40Act></investmentFundInfo>
+    </industryGroup>
+    <issuerSize><aggregateNetAssetValueRange>Decline to Disclose</aggregateNetAssetValueRange></issuerSize>
+    <federalExemptionsExclusions><item>06c</item><item>3C</item><item>3C.7</item></federalExemptionsExclusions>
+    <typeOfFiling>
+      <newOrAmendment><isAmendment>true</isAmendment><previousAccessionNumber>0009999002-25-000001</previousAccessionNumber></newOrAmendment>
+      <dateOfFirstSale><yetToOccur>true</yetToOccur></dateOfFirstSale>
+    </typeOfFiling>
+    <typesOfSecuritiesOffered><isPooledInvestmentFundType>true</isPooledInvestmentFundType></typesOfSecuritiesOffered>
+    <minimumInvestmentAccepted>1000000</minimumInvestmentAccepted>
+    <salesCompensationList>
+      <recipient><recipientName>Example Placement Agent LLC</recipientName><recipientCRDNumber>12345</recipientCRDNumber></recipient>
+    </salesCompensationList>
+    <offeringSalesAmounts>
+      <totalOfferingAmount>Indefinite</totalOfferingAmount>
+      <totalAmountSold>212000000</totalAmountSold>
+      <totalRemaining>Indefinite</totalRemaining>
+    </offeringSalesAmounts>
+    <investors><hasNonAccreditedInvestors>false</hasNonAccreditedInvestors><totalNumberAlreadyInvested>140</totalNumberAlreadyInvested></investors>
+    <salesCommissionsFindersFees>
+      <salesCommissions><dollarAmount>1,500,000</dollarAmount></salesCommissions>
+      <findersFees><dollarAmount>0</dollarAmount></findersFees>
+    </salesCommissionsFindersFees>
+    <signatureBlock><signature><nameOfSigner>Cara Example &amp; Co</nameOfSigner><signatureTitle>Managing Member</signatureTitle><signatureDate>2026-12-09</signatureDate></signature></signatureBlock>
+  </offeringData>
+</edgarSubmission>
