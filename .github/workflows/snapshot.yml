@@ -12,5 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/snapshot.mjs "${{ inputs.since }}" "${{ inputs.until }}" screen.json
+      - name: Print the snapshot (single line) for the record
+        run: echo "SNAPSHOT $(gzip -c screen.json | base64 -w0)"
       - uses: actions/upload-artifact@v4
         with: { name: screen, path: screen.json }
