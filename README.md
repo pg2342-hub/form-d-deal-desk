@@ -45,7 +45,7 @@ All tools are read-only. The server writes only to its own database and contacts
 - `thesis.md`: an example fund ("Northline Seed", invented) with hard rules and the judgment questions.
 - `skills/form-d-deal-screen/SKILL.md`: the skill, installable from its URL.
 - `routine.md`: the weekday 7:30 AM Pacific brief, with a Friday weekly note.
-- `app-prompt.md`: the deal board app (New, Looking, Meeting set, Passed).
+- `app-prompt.md`: the deal board app (New, Looking, Meeting set, Passed). A read-only copy of the board Sauna built is at https://deal-board-preview-h22b5zg5.sauna.new/.
 
 ## Run it yourself
 
